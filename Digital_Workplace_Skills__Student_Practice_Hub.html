@@ -1,0 +1,2858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="vitals">
+  <title>Digital Workplace Skills Practice Hub — Riverside Adult Learning Center</title>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@300..900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Vitals base adapted to soft accessible blue for adult beginners */
+      --background: #f4f8fd;
+      --surface-container-low: #ffffff;
+      --surface-container: #e6f0fa;
+      --surface-container-high: #d3e5f7;
+
+      /* Ink */
+      --on-surface: #162636;
+      --on-surface-variant: #44586c;
+
+      /* Rules */
+      --outline: #6d859e;
+      --outline-variant: #ceddeb;
+
+      /* Accents: calm accessible blue + healthy green status */
+      --primary: #1e5f9e;
+      --primary-hover: #174b7d;
+      --on-primary: #ffffff;
+      --primary-container: #e3effb;
+      --on-primary-container: #133e68;
+      --secondary: #1b5e39;
+      --tertiary: #267a4c;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Status tints */
+      --chip-ok-bg: #e4f4eb;
+      --chip-alert-bg: #fcebe9;
+      --chip-warn-bg: #fef4e2;
+      --warning-ink: #7a4b00;
+
+      /* Data series */
+      --data-1: #1e5f9e;
+      --data-2: #267a4c;
+      --data-3: #b86e00;
+      --data-4: #5259a8;
+      --data-context: #b8cadb;
+
+      /* Fonts */
+      --font-headline: 'Figtree', sans-serif;
+      --font-body: 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Figtree', sans-serif;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 3px rgba(22, 38, 54, 0.06), 0 6px 16px rgba(30, 95, 158, 0.06);
+
+      /* 3. Shared tokens */
+      --positive: #267a4c;
+      --warning: #b86e00;
+      --focus: #1e5f9e;
+
+      /* Type scale (Focused Tool + generous adult legibility) */
+      --display-size: clamp(1.85rem, 1.45rem + 1.2vw, 2.375rem);
+      --headline-size: clamp(1.3125rem, 1.15rem + 0.5vw, 1.625rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+      --body-size: clamp(1rem, 0.96rem + 0.15vw, 1.0625rem);
+      --label-size: 0.8125rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-shell {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible,
+    a:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .title {
+      font-weight: 800;
+      font-size: var(--display-size);
+      letter-spacing: -0.015em;
+      line-height: 1.1;
+    }
+    .section-title {
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.01em;
+      line-height: 1.18;
+    }
+    .card-title {
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+    .lede {
+      font-size: 1.08rem;
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: var(--space-sm) 0 0 0;
+    }
+    p { margin: 0 0 var(--space-md) 0; max-width: 65ch; }
+    p:last-child { margin-bottom: 0; }
+
+    /* Header & progress summary */
+    .hub-header {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .progress-summary-box {
+      background: var(--primary-container);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .progress-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .progress-stat {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.5rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-primary-container);
+    }
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Navigation bar */
+    .unit-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm);
+    }
+    .nav-btn {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav-btn:hover {
+      background: var(--surface-container);
+      color: var(--on-primary-container);
+    }
+    .nav-btn[aria-current="page"] {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .nav-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-primary-container);
+      font-variant-numeric: tabular-nums;
+    }
+    .nav-btn[aria-current="page"] .nav-badge {
+      background: var(--surface-container-low);
+      color: var(--primary);
+    }
+
+    /* Views */
+    .unit-view {
+      display: none;
+      flex-direction: column;
+      gap: var(--space-lg);
+      animation: fadeUp var(--dur-short) var(--ease-out);
+    }
+    .unit-view.active {
+      display: flex;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & status panels */
+    .panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+    .status-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+    .status-card[data-status="ok"] { border-left-color: var(--tertiary); }
+    .status-card[data-status="alert"] { border-left-color: var(--error); }
+
+    .callout {
+      background: var(--primary-container);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      color: var(--on-primary-container);
+    }
+
+    /* Adaptive Grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .asymmetric-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Chips */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--chip-ok-bg);
+      color: var(--secondary);
+    }
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="alert"] {
+      background: var(--chip-alert-bg);
+      color: var(--error);
+    }
+    .chip[data-status="warn"] {
+      background: var(--chip-warn-bg);
+      color: var(--warning-ink);
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.95rem;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      background: var(--primary);
+      color: var(--on-primary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .btn-ghost {
+      background: var(--surface-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--outline-variant);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Step-by-step instructions */
+    .step-list {
+      list-style: none;
+      padding: 0;
+      margin: var(--space-md) 0 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .step-num {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.875rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    /* Form Controls */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .field-hint {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+    .input-box,
+    .textarea-box,
+    .select-box {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      width: 100%;
+    }
+    .select-box {
+      padding-right: var(--space-xl);
+    }
+    .textarea-box {
+      min-height: 96px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    .input-box:focus,
+    .textarea-box:focus,
+    .select-box:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-container);
+    }
+
+    /* Interactive Lab Specifics */
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    /* Unit 1 URL Parts */
+    .url-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      margin: var(--space-md) 0;
+    }
+    .url-seg {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 1rem;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--primary);
+      cursor: pointer;
+    }
+    .url-seg:hover,
+    .url-seg.selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Unit 1 Mini Sample Web Page */
+    .sample-webpage {
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .sample-zone {
+      padding: var(--space-md);
+      border-bottom: 1px dashed var(--outline-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+      text-align: left;
+      width: 100%;
+      background: transparent;
+      border-left: 0;
+      border-right: 0;
+      border-top: 0;
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+    .sample-zone:last-child { border-bottom: 0; }
+    .sample-zone:hover { background: var(--surface-container); }
+    .sample-zone.identified {
+      background: var(--chip-ok-bg);
+      border-left: 4px solid var(--tertiary);
+    }
+
+    /* Unit 2 Drive & Sharing */
+    .drive-tree {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .drive-folder {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .drive-folder-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+    .drive-file-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin: var(--space-xs) var(--space-xs) var(--space-xs) 0;
+    }
+
+    .scenario-row {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .redact-token {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--primary);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      margin: var(--space-xs);
+    }
+    .redact-token.redacted {
+      background: var(--on-surface);
+      color: var(--on-primary);
+      border-color: var(--on-surface);
+      text-decoration: line-through;
+    }
+
+    /* Unit 3 Fact Check */
+    .fact-claim {
+      background: var(--chip-warn-bg);
+      color: var(--warning-ink);
+      border: 1px solid var(--warning);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 44px;
+      font-family: inherit;
+      font-size: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .fact-claim.corrected {
+      background: var(--chip-ok-bg);
+      color: var(--secondary);
+      border-color: var(--tertiary);
+    }
+
+    /* Knowledge Check Quiz */
+    .quiz-block {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-question {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .quiz-option {
+      text-align: left;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .quiz-option:hover {
+      background: var(--surface-container);
+    }
+    .quiz-option.selected-correct {
+      background: var(--chip-ok-bg);
+      border-color: var(--tertiary);
+      color: var(--secondary);
+      font-weight: 700;
+    }
+    .quiz-option.selected-wrong {
+      background: var(--chip-alert-bg);
+      border-color: var(--error);
+      color: var(--error);
+      font-weight: 700;
+    }
+    .feedback-box {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      display: none;
+    }
+    .feedback-box.visible { display: block; }
+    .feedback-box.ok {
+      background: var(--chip-ok-bg);
+      color: var(--secondary);
+      border-left: 4px solid var(--tertiary);
+    }
+    .feedback-box.alert {
+      background: var(--chip-alert-bg);
+      color: var(--error);
+      border-left: 4px solid var(--error);
+    }
+
+    /* Footer Navigation */
+    .unit-footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    /* Glossary cards */
+    .glossary-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Container queries for component adaptation */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 440px) {
+      .scenario-row { grid-template-columns: 1fr; }
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); }
+      .hub-header { grid-template-columns: 1fr; }
+      .two-col,
+      .asymmetric-grid { grid-template-columns: 1fr; }
+      .scenario-row { grid-template-columns: 1fr; }
+      .nav-btn { flex: 1 1 calc(50% - var(--space-sm)); justify-content: center; }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <div class="page-grid">
+
+      <!-- Program Header -->
+      <header class="hub-header">
+        <div>
+          <div class="kicker">Riverside Adult Learning Center (RALC) &bull; Digital Workplace Skills</div>
+          <h1 class="title">Digital Workplace Skills Practice Hub</h1>
+          <p class="lede">
+            Learn step by step at your own pace. Explore all four program units with guided instructions,
+            hands-on practice labs, and instant interactive checks.
+          </p>
+        </div>
+        <div class="progress-summary-box" aria-live="polite">
+          <div class="progress-row">
+            <span class="field-label">Overall Practice Progress</span>
+            <span class="progress-stat" id="overall-progress-text">0 / 16</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="16" aria-valuenow="0" id="overall-progress-bar-wrap">
+            <div class="progress-fill" id="overall-progress-fill"></div>
+          </div>
+          <div class="field-hint" id="overall-progress-caption">
+            Start with Unit 1 or pick any unit below. Your work saves automatically.
+          </div>
+        </div>
+      </header>
+
+      <!-- Unit Navigation Bar -->
+      <nav class="unit-nav" aria-label="Program units and reference">
+        <button type="button" class="nav-btn" id="nav-overview" aria-current="page" onclick="switchView('overview')">
+          <i data-lucide="compass" aria-hidden="true"></i>
+          <span>Program Overview</span>
+        </button>
+        <button type="button" class="nav-btn" id="nav-unit1" onclick="switchView('unit1')">
+          <span>Unit 1: Digital Foundations</span>
+          <span class="nav-badge" id="badge-unit1">0/4</span>
+        </button>
+        <button type="button" class="nav-btn" id="nav-unit2" onclick="switchView('unit2')">
+          <span>Unit 2: Google Workspace</span>
+          <span class="nav-badge" id="badge-unit2">0/4</span>
+        </button>
+        <button type="button" class="nav-btn" id="nav-unit3" onclick="switchView('unit3')">
+          <span>Unit 3: Gemini AI</span>
+          <span class="nav-badge" id="badge-unit3">0/4</span>
+        </button>
+        <button type="button" class="nav-btn" id="nav-unit4" onclick="switchView('unit4')">
+          <span>Unit 4: Capstone Portfolio</span>
+          <span class="nav-badge" id="badge-unit4">0/4</span>
+        </button>
+        <button type="button" class="nav-btn" id="nav-glossary" onclick="switchView('glossary')">
+          <i data-lucide="book-open" aria-hidden="true"></i>
+          <span>Glossary</span>
+        </button>
+      </nav>
+
+      <!-- ==================== VIEW 0: PROGRAM OVERVIEW ==================== -->
+      <main id="main-content">
+        <section id="view-overview" class="unit-view active" aria-labelledby="overview-heading">
+          <div class="asymmetric-grid">
+            <div class="status-card">
+              <div class="kicker">Welcome to the Program</div>
+              <h2 class="section-title" id="overview-heading">Build Practical Digital Confidence Step by Step</h2>
+              <p style="margin-top: var(--space-sm);">
+                You do not need to be a technology expert to join. Every activity in this practice hub uses
+                simple examples from everyday work, clear instructions, and hands-on practice at your own pace.
+              </p>
+              <div class="callout" style="margin-top: var(--space-md);">
+                <strong>Who is this program for?</strong>
+                <ul style="margin: var(--space-xs) 0 0 var(--space-lg); padding: 0;">
+                  <li>Adults returning to work or starting a new career.</li>
+                  <li>Learners building new digital skills and confidence with technology.</li>
+                  <li>Students preparing and sharing clear examples of their work.</li>
+                </ul>
+              </div>
+              <div class="btn-row" style="margin-top: var(--space-lg);">
+                <button type="button" class="btn" onclick="switchView('unit1')">
+                  <span>Start Unit 1: Digital Foundations</span>
+                  <i data-lucide="arrow-right" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="switchView('glossary')">
+                  <span>Open Glossary (15 Terms)</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="kicker">How You Will Learn</div>
+              <h3 class="card-title">Five Ways We Practice Together</h3>
+              <ul class="step-list">
+                <li class="step-item"><span class="step-num">1</span><span><strong>Step-by-step demonstrations</strong> with plain-language directions.</span></li>
+                <li class="step-item"><span class="step-num">2</span><span><strong>Hands-on practice</strong> in safe, interactive workspaces.</span></li>
+                <li class="step-item"><span class="step-num">3</span><span><strong>Everyday work examples</strong> like flyers, folders, and emails.</span></li>
+                <li class="step-item"><span class="step-num">4</span><span><strong>Guided projects</strong> leading to your Capstone Portfolio.</span></li>
+                <li class="step-item"><span class="step-num">5</span><span><strong>Interactive checks</strong> with helpful feedback on every question.</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 4 Unit Cards -->
+          <div>
+            <h2 class="section-title" style="margin-bottom: var(--space-md);">All Four Program Units</h2>
+            <div class="card-grid">
+              <article class="status-card" id="overview-card-unit1">
+                <div class="progress-row">
+                  <span class="kicker">Unit 1</span>
+                  <span class="chip" data-status="info" id="overview-chip-unit1">0 / 4 completed</span>
+                </div>
+                <h3 class="card-title">Digital Foundations</h3>
+                <p style="margin-top: var(--space-xs); color: var(--on-surface-variant);">
+                  Learn how websites work, read URLs, structure page sections, write clear headings and link text, and check usability.
+                </p>
+                <button type="button" class="btn btn-secondary" style="margin-top: var(--space-md); width: 100%;" onclick="switchView('unit1')">
+                  Open Unit 1 Practice
+                </button>
+              </article>
+
+              <article class="status-card" id="overview-card-unit2">
+                <div class="progress-row">
+                  <span class="kicker">Unit 2</span>
+                  <span class="chip" data-status="info" id="overview-chip-unit2">0 / 4 completed</span>
+                </div>
+                <h3 class="card-title">Google Workspace Essentials</h3>
+                <p style="margin-top: var(--space-xs); color: var(--on-surface-variant);">
+                  Organize files and folders in Google Drive, protect private details, set Viewer, Commenter, and Editor access, and use Version History.
+                </p>
+                <button type="button" class="btn btn-secondary" style="margin-top: var(--space-md); width: 100%;" onclick="switchView('unit2')">
+                  Open Unit 2 Practice
+                </button>
+              </article>
+
+              <article class="status-card" id="overview-card-unit3">
+                <div class="progress-row">
+                  <span class="kicker">Unit 3</span>
+                  <span class="chip" data-status="info" id="overview-chip-unit3">0 / 4 completed</span>
+                </div>
+                <h3 class="card-title">Introduction to Gemini AI</h3>
+                <p style="margin-top: var(--space-xs); color: var(--on-surface-variant);">
+                  Write clear AI prompts, refine workplace writing, verify AI facts for accuracy, and remove private details before prompting.
+                </p>
+                <button type="button" class="btn btn-secondary" style="margin-top: var(--space-md); width: 100%;" onclick="switchView('unit3')">
+                  Open Unit 3 Practice
+                </button>
+              </article>
+
+              <article class="status-card" id="overview-card-unit4">
+                <div class="progress-row">
+                  <span class="kicker">Unit 4</span>
+                  <span class="chip" data-status="info" id="overview-chip-unit4">0 / 4 completed</span>
+                </div>
+                <h3 class="card-title">Capstone Portfolio</h3>
+                <p style="margin-top: var(--space-xs); color: var(--on-surface-variant);">
+                  Draft your &ldquo;About Me&rdquo; section, assemble your projects, write a learning reflection, and practice safe portfolio sharing.
+                </p>
+                <button type="button" class="btn btn-secondary" style="margin-top: var(--space-md); width: 100%;" onclick="switchView('unit4')">
+                  Open Unit 4 Practice
+                </button>
+              </article>
+            </div>
+          </div>
+
+          <!-- Progress Tools -->
+          <div class="panel">
+            <div class="progress-row" style="flex-wrap: wrap;">
+              <div>
+                <h3 class="card-title">Save or Reset Your Practice Record</h3>
+                <p class="field-hint" style="margin-top: var(--space-xs);">
+                  Download a plain-text summary of your completed activities and Capstone notes, or start fresh.
+                </p>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-secondary" onclick="downloadStudySummary()">
+                  <i data-lucide="download" aria-hidden="true"></i>
+                  <span>Download Progress Summary (.txt)</span>
+                </button>
+                <button type="button" class="btn btn-ghost" id="reset-hub-btn" onclick="resetAllProgress(this)">
+                  <span>Reset All Progress</span>
+                </button>
+              </div>
+            </div>
+            <div id="overview-status-msg" class="feedback-box ok" style="margin-top: var(--space-sm);"></div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 1: UNIT 1 DIGITAL FOUNDATIONS ==================== -->
+        <section id="view-unit1" class="unit-view" aria-labelledby="unit1-heading">
+          <div class="status-card">
+            <div class="progress-row" style="flex-wrap: wrap;">
+              <div>
+                <div class="kicker">Unit 1 &bull; Digital Foundations</div>
+                <h2 class="section-title" id="unit1-heading">How Websites Work &amp; How to Organize Web Pages</h2>
+              </div>
+              <span class="chip" data-status="info" id="unit1-status-chip">0 / 4 tasks complete</span>
+            </div>
+            <p style="margin-top: var(--space-sm);">
+              <strong>Focus:</strong> Learn how websites work and how to create and organize web pages.
+            </p>
+            <div class="card-grid" style="margin-top: var(--space-md);">
+              <div class="callout"><strong>1. Understand website navigation:</strong> Recognize standard website addresses (URLs) and how websites operate.</div>
+              <div class="callout"><strong>2. Structure web content:</strong> Organize basic web page sections, navigation menus, and links.</div>
+              <div class="callout"><strong>3. Enhance readability:</strong> Apply clear headings and descriptive link text.</div>
+              <div class="callout"><strong>4. Improve accessibility:</strong> Make web pages clear and easy for everyone to use.</div>
+            </div>
+          </div>
+
+          <!-- Activity 1.1: URL & Navigation Walkthrough -->
+          <article class="panel">
+            <div class="lab-header">
+              <div>
+                <div class="kicker">Hands-on Activity 1.1</div>
+                <h3 class="card-title">URL &amp; Navigation Walkthrough</h3>
+              </div>
+              <span class="chip" data-status="info" id="u1-a1-chip">In progress</span>
+            </div>
+            <ol class="step-list">
+              <li class="step-item"><span class="step-num">1</span><span>Click each part of the website address (URL) below to see what it tells your web browser.</span></li>
+              <li class="step-item"><span class="step-num">2</span><span>In the sample web page on the right, click the <strong>Navigation Menu</strong>, <strong>Main Heading</strong>, and <strong>Page Link</strong> to label all three parts.</span></li>
+            </ol>
+
+            <div class="two-col" style="margin-top: var(--space-lg);">
+              <div>
+                <div class="field-label">Step 1: Inspect a Website Address (URL)</div>
+                <div class="url-bar" role="group" aria-label="Interactive URL segments">
+                  <button type="button" class="url-seg" id="url-seg-protocol" onclick="inspectUrlPart('protocol')">https://</button>
+                  <button type="button" class="url-seg" id="url-seg-domain" onclick="inspectUrlPart('domain')">www.example.com</button>
+                  <button type="button" class="url-seg" id="url-seg-path" onclick="inspectUrlPart('path')">/digital-skills/unit-1</button>
+                </div>
+                <div class="callout" id="url-inspector-output">
+                  Click any colored part of the URL above to learn what it means.
+                </div>
+              </div>
+
+              <div>
+                <div class="field-label">Step 2: Identify Parts on a Sample Web Page</div>
+                <div class="sample-webpage" style="margin-top: var(--space-sm);">
+                  <button type="button" class="sample-zone" id="zone-menu" onclick="identifyPageZone('menu')">
+                    <strong>Top Menu Bar:</strong> Home &nbsp;|&nbsp; Classes &nbsp;|&nbsp; Career Help &nbsp;|&nbsp; Contact
+                  </button>
+                  <button type="button" class="sample-zone" id="zone-heading" onclick="identifyPageZone('heading')">
+                    <span style="font-family: var(--font-headline); font-weight: 800; font-size: 1.2rem;">Welcome to Adult Evening Classes</span>
+                  </button>
+                  <button type="button" class="sample-zone" id="zone-link" onclick="identifyPageZone('link')">
+                    Learn more in our <u>Spring Class Schedule &amp; Registration Guide</u>.
+                  </button>
+                </div>
+                <div id="zone-feedback" class="feedback-box ok" style="margin-top: var(--space-sm);"></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Activity 1.2: Headings & Link Formatting Lab -->
+          <article class="panel">
+            <div class="lab-header">
+              <div>
+                <div class="kicker">Hands-on Activity 1.2 &amp; 1.3</div>
+                <h3 class="card-title">Web Page Layout, Headings &amp; Descriptive Link Lab</h3>
+              </div>
+              <span class="chip" data-status="info" id="u1-a2-chip">Not started</span>
+            </div>
+            <p>
+              Vague links like &ldquo;Click here&rdquo; and missing headings make web pages hard to scan. Follow the steps to fix the draft notice below.
+            </p>
+            <div class="two-col" style="margin-top: var(--space-md);">
+              <div class="field-group">
+                <div class="field-label">Step 1: Choose clear page improvements</div>
+                <label class="step-item" style="cursor: pointer;">
+                  <input type="checkbox" id="chk-u1-headings" onchange="updateLayoutLab()" style="width: 22px; height: 22px;">
+                  <span>Add clear section headings (<strong>Workshop Schedule</strong> and <strong>How to Join</strong>)</span>
+                </label>
+                <label class="step-item" style="cursor: pointer;">
+                  <input type="checkbox" id="chk-u1-links" onchange="updateLayoutLab()" style="width: 22px; height: 22px;">
+                  <span>Replace &ldquo;Click here&rdquo; with descriptive link text (<strong>Open the Computer Lab Map</strong>)</span>
+                </label>
+                <label class="step-item" style="cursor: pointer;">
+                  <input type="checkbox" id="chk-u1-menu" onchange="updateLayoutLab()" style="width: 22px; height: 22px;">
+                  <span>Place a clear navigation menu at the top of the page</span>
+                </label>
+              </div>
+              <div>
+                <div class="field-label">Live Formatted Page Preview</div>
+                <div class="sample-webpage" id="u1-layout-preview" style="padding: var(--space-md); margin-top: var(--space-xs);">
+                  <!-- Rendered by JS -->
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Activity 1.4: Usability Audit -->
+          <article class="panel">
+            <div class="lab-header">
+              <div>
+                <div class="kicker">Hands-on Activity 1.4</div>
+                <h3 class="card-title">Usability &amp; Accessibility Audit</h3>
+              </div>
+              <span class="chip" data-status="info" id="u1-a3-chip">0 / 3 checks</span>
+            </div>
+            <p>Imagine you are reviewing a coworker&rsquo;s new web page. Select all 3 accessibility checks that make the page easier for everyone to read and navigate:</p>
+            <div class="card-grid" style="margin-top: var(--space-md);">
+              <label class="step-item" style="cursor: pointer;">
+                <input type="checkbox" id="audit-1" onchange="updateUsabilityAudit()" style="width: 22px; height: 22px;">
+                <span>High color contrast between text and background</span>
+              </label>
+              <label class="step-item" style="cursor: pointer;">
+                <input type="checkbox" id="audit-2" onchange="updateUsabilityAudit()" style="width: 22px; height: 22px;">
+                <span>Short, scannable sections with clear headings</span>
+              </label>
+              <label class="step-item" style="cursor: pointer;">
+                <input type="checkbox" id="audit-3" onchange="updateUsabilityAudit()" style="width: 22px; height: 22px;">
+                <span>Descriptive link text that explains where each link goes</span>
+              </label>
+            </div>
+            <div id="u1-audit-feedback" class="feedback-box ok" style="margin-top: var(--space-md);"></div>
+          </article>
+
+          <!-- Unit 1 Interactive Knowledge Check -->
+          <section class="quiz-block" aria-labelledby="u1-quiz-title">
+            <div class="lab-header" style="margin-bottom: 0;">
+              <div>
+                <div class="kicker">Unit 1 Interactive Check</div>
+                <h3 class="card-title" id="u1-quiz-title">Check Your Understanding</h3>
+              </div>
+              <span class="chip" data-status="info" id="u1-quiz-chip">0 / 3 answered</span>
+            </div>
+            <div id="quiz-container-unit1"></div>
+          </section>
+
+          <div class="unit-footer-nav">
+            <button type="button" class="btn btn-secondary" onclick="switchView('overview')">
+              <i data-lucide="arrow-left" aria-hidden="true"></i>
+              <span>Back to Overview</span>
+            </button>
+            <button type="button" class="btn" onclick="switchView('unit2')">
+              <span>Continue to Unit 2: Google Workspace</span>
+              <i data-lucide="arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 2: UNIT 2 GOOGLE WORKSPACE ==================== -->
+        <section id="view-unit2" class="unit-view" aria-labelledby="unit2-heading">
+          <div class="status-card">
+            <div class="progress-row" style="flex-wrap: wrap;">
+              <div>
+                <div class="kicker">Unit 2 &bull; Google Workspace Essentials</div>
+                <h2 class="section-title" id="unit2-heading">Organize Digital Files &amp; Collaborate Safely</h2>
+              </div>
+              <span class="chip" data-status="info" id="unit2-status-chip">0 / 4 tasks complete</span>
+            </div>
+            <p style="margin-top: var(--space-sm);">
+              <strong>Focus:</strong> Learn how to organize digital files and work with others safely.
+            </p>
+            <div class="card-grid" style="margin-top: var(--space-md);">
+              <div class="callout"><strong>1. Manage digital files:</strong> Create, name, and organize files and folders systematically in Google Drive.</div>
+              <div class="callout"><strong>2. Protect digital privacy:</strong> Identify and protect private details before sharing files.</div>
+              <div class="callout"><strong>3. Configure permissions:</strong> Assign Viewer, Commenter, and Editor roles appropriately.</div>
+              <div class="callout"><strong>4. Track document history:</strong> Use Version History to inspect changes and retrieve earlier work.</div>
+            </div>
+          </div>
+
+          <!-- Activity 2.1: Drive Folder Setup -->
+          <article class="panel">
+            <div class="lab-header">
+              <div>
+                <div class="kicker">Hands-on Activity 2.1</div>
+                <h3 class="card-title">Drive Folder Setup &amp; Naming Lab</h3>
+              </div>
+              <span class="chip" data-status="info" id="u2-a1-chip">Not started</span>
+            </div>
+            <p>
+              Practice organizing messy files into clean folders using clear file names. Choose the right folder for each document below:
+            </p>
+            <div class="two-col" style="margin-top: var(--space-md);">
+              <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+                <div class="field-group">
+                  <label class="field-label" for="drive-q1">1. File: <code>2026-12-01_Resume_Maria.pdf</code></label>
+                  <select class="select-box" id="drive-q1" onchange="updateDriveLab()">
+                    <option value="">Choose a folder&hellip;</option>
+                    <option value="Job Applications">Job Applications</option>
+                    <option value="Class Practice">Class Practice</option>
+                    <option value="Personal Finances">Personal Finances</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="drive-q2">2. File: <code>Unit1_Web_Layout_Draft.gdoc</code></label>
+                  <select class="select-box" id="drive-q2" onchange="updateDriveLab()">
+                    <option value="">Choose a folder&hellip;</option>
+                    <option value="Job Applications">Job Applications</option>
+                    <option value="Class Practice">Class Practice</option>
+                    <option value="Personal Finances">Personal Finances</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="drive-q3">3. Pick the clearest filename for a cover letter:</label>
+                  <select class="select-box" id="drive-q3" onchange="updateDriveLab()">
+                    <option value="">Choose the best filename&hellip;</option>
+                    <option value="bad1">Untitled document (4)</option>
+                    <option value="bad2">letter_FINAL_final2</option>
+                    <option value="good">2026-12_Cover_Letter_Office_Assistant</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <div class="field-label" style="margin-bottom: var(--space-xs);">Your Organized Google Drive Preview</div>
+                <div class="drive-tree" id="drive-tree-preview"></div>
+                <div id="u2-drive-feedback" class="feedback-box ok" style="margin-top: var(--space-sm);"></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Activity 2.2: Safe Sharing & Access Simulation -->
+          <article class="panel card-wrapper">
+            <div class="lab-header">
+              <div>
+                <div class="kicker">Hands-on Activity 2.2</div>
+                <h3 class="card-title">Safe Sharing &amp; Access Simulation</h3>
+              </div>
+              <span class="chip" data-status="info" id="u2-a2-chip">0 / 3 assigned</span>
+            </div>
+            <p>
+              In Google Drive, <strong>Viewer</strong> can read only, <strong>Commenter</strong> can suggest feedback without editing, and <strong>Editor</strong> can make direct changes. Choose the safest role for each person:
+            </p>
+            <div style="display: flex; flex-direction: column; gap: var(--space-md); margin-top: var(--space-md);">
+              <div class="scenario-row">
+                <div>
+                  <div class="field-label">Scenario A: Sharing your finished portfolio with a hiring manager</div>
+                  <div class="field-hint">They should read your work, not edit or comment on the original file.</div>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="share-s1">Access Level</label>
+                  <select class="select-box" id="share-s1" onchange="checkSharingSim()">
+                    <option value="">Select role&hellip;</option>
+                    <option value="Viewer">Viewer</option>
+                    <option value="Commenter">Commenter</option>
+                    <option value="Editor">Editor</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="scenario-row">
+                <div>
+                  <div class="field-label">Scenario B: Asking a classmate to review your cover letter draft</div>
+                  <div class="field-hint">They should leave helpful notes without rewriting your sentences.</div>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="share-s2">Access Level</label>
+                  <select class="select-box" id="share-s2" onchange="checkSharingSim()">
+                    <option value="">Select role&hellip;</option>
+                    <option value="Viewer">Viewer</option>
+                    <option value="Commenter">Commenter</option>
+                    <option value="Editor">Editor</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="scenario-row">
+                <div>
+                  <div class="field-label">Scenario C: Building a community event flyer together with a partner</div>
+                  <div class="field-hint">Both of you need to type and update text directly in the same file.</div>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="share-s3">Access Level</label>
+                  <select class="select-box" id="share-s3" onchange="checkSharingSim()">
+                    <option value="">Select role&hellip;</option>
+                    <option value="Viewer">Viewer</option>
+                    <option value="Commenter">Commenter</option>
+                    <option value="Editor">Editor</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div id="u2-share-feedback" class="feedback-box ok" style="margin-top: var(--space-md);"></div>
+          </article>
+
+          <!-- Activity 2.3 & 2.4: Privacy Review & Version History -->
+          <div class="two-col">
+            <article class="panel">
+              <div class="lab-header">
+                <div>
+                  <div class="kicker">Hands-on Activity 2.3</div>
+                  <h3 class="card-title">Privacy Review Workshop</h3>
+                </div>
+                <span class="chip" data-status="info" id="u2-a3-chip">0 / 2 hidden</span>
+              </div>
+              <p>Before sharing this sample document, click the <strong>2 private personal details</strong> to hide them while keeping safe career information visible:</p>
+              <div class="callout" style="margin-top: var(--space-md); line-height: 2;">
+                Applicant:
+                <button type="button" class="redact-token" id="priv-safe1" onclick="togglePrivacyItem('safe1')">Jordan Rivera</button>
+                &bull; Goal: Office Support Role<br>
+                Home Address:
+                <button type="button" class="redact-token" id="priv-bad1" onclick="togglePrivacyItem('bad1')">742 Oak Street, Apt 4B</button><br>
+                ID Number:
+                <button type="button" class="redact-token" id="priv-bad2" onclick="togglePrivacyItem('bad2')">SSN 000-12-3456</button><br>
+                Skills:
+                <button type="button" class="redact-token" id="priv-safe2" onclick="togglePrivacyItem('safe2')">Google Drive &amp; Digital Organization</button>
+              </div>
+              <div id="u2-privacy-feedback" class="feedback-box ok" style="margin-top: var(--space-md);"></div>
+            </article>
+
+            <article class="panel">
+              <div class="lab-header">
+                <div>
+                  <div class="kicker">Hands-on Activity 2.4</div>
+                  <h3 class="card-title">Version History Lab</h3>
+                </div>
+                <span class="chip" data-status="info" id="u2-a4-chip">Active</span>
+              </div>
+              <p>Oh no! At 10:40 AM, someone accidentally deleted the workshop contact info. Select the right earlier version to restore it:</p>
+              <div style="display: flex; flex-direction: column; gap: var(--space-sm); margin-top: var(--space-md);">
+                <button type="button" class="quiz-option" id="ver-3" onclick="restoreVersion('v3')">
+                  <span><strong>10:40 AM (Current):</strong> Contact section accidentally deleted</span>
+                  <span class="chip" data-status="alert">Missing info</span>
+                </button>
+                <button type="button" class="quiz-option" id="ver-2" onclick="restoreVersion('v2')">
+                  <span><strong>10:05 AM:</strong> Complete draft with workshop dates &amp; contact info</span>
+                  <span class="chip" data-status="info">Restore this</span>
+                </button>
+                <button type="button" class="quiz-option" id="ver-1" onclick="restoreVersion('v1')">
+                  <span><strong>9:15 AM:</strong> Empty title only</span>
+                  <span class="chip" data-status="info">Too early</span>
+                </button>
+              </div>
+              <div id="u2-version-feedback" class="feedback-box ok" style="margin-top: var(--space-md);"></div>
+            </article>
+          </div>
+
+          <!-- Unit 2 Interactive Knowledge Check -->
+          <section class="quiz-block" aria-labelledby="u2-quiz-title">
+            <div class="lab-header" style="margin-bottom: 0;">
+              <div>
+                <div class="kicker">Unit 2 Interactive Check</div>
+                <h3 class="card-title" id="u2-quiz-title">Check Your Understanding</h3>
+              </div>
+              <span class="chip" data-status="info" id="u2-quiz-chip">0 / 3 answered</span>
+            </div>
+            <div id="quiz-container-unit2"></div>
+          </section>
+
+          <div class="unit-footer-nav">
+            <button type="button" class="btn btn-secondary" onclick="switchView('unit1')">
+              <i data-lucide="arrow-left" aria-hidden="true"></i>
+              <span>Previous: Unit 1</span>
+            </button>
+            <button type="button" class="btn" onclick="switchView('unit3')">
+              <span>Continue to Unit 3: Gemini AI</span>
+              <i data-lucide="arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 3: UNIT 3 GEMINI AI ==================== -->
+        <section id="view-unit3" class="unit-view" aria-labelledby="unit3-heading">
+          <div class="status-card">
+            <div class="progress-row" style="flex-wrap: wrap;">
+              <div>
+                <div class="kicker">Unit 3 &bull; Introduction to Gemini AI</div>
+                <h2 class="section-title" id="unit3-heading">Work Faster, Write Clearly &amp; Use AI Responsibly</h2>
+              </div>
+              <span class="chip" data-status="info" id="unit3-status-chip">0 / 4 tasks complete</span>
+            </div>
+            <p style="margin-top: var(--space-sm);">
+              <strong>Focus:</strong> Discover how AI tools can help you work faster and communicate clearly.
+            </p>
+            <div class="card-grid" style="margin-top: var(--space-md);">
+              <div class="callout"><strong>1. Craft clear AI prompts:</strong> Write specific instructions (prompts) to guide Gemini AI.</div>
+              <div class="callout"><strong>2. Generate &amp; refine content:</strong> Draft new text and improve existing workplace materials.</div>
+              <div class="callout"><strong>3. Verify AI accuracy:</strong> Fact-check AI answers against reliable sources.</div>
+              <div class="callout"><strong>4. Practice responsible AI use:</strong> Never enter private personal details into AI prompts.</div>
+            </div>
+          </div>
+
+          <!-- Activity 3.1 & 3.2: Prompt Writing Workshop & Content Enhancement -->
+          <article class="panel">
+            <div class="lab-header">
+              <div>
+                <div class="kicker">Hands-on Activity 3.1 &amp; 3.2</div>
+                <h3 class="card-title">Prompt Writing Workshop &amp; Content Enhancement Lab</h3>
+              </div>
+              <span class="chip" data-status="info" id="u3-a1-chip">Practice live</span>
+            </div>
+            <ol class="step-list">
+              <li class="step-item"><span class="step-num">1</span><span>Pick a workplace writing task below.</span></li>
+              <li class="step-item"><span class="step-num">2</span><span>Choose a tone and add specific details so your prompt guides Gemini AI clearly.</span></li>
+              <li class="step-item"><span class="step-num">3</span><span>Compare the <strong>Vague Prompt</strong> against your <strong>Clear Prompt</strong> and preview the improved draft.</span></li>
+            </ol>
+
+            <div class="two-col" style="margin-top: var(--space-lg);">
+              <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+                <div class="field-group">
+                  <label class="field-label" for="ai-task-select">Workplace Task</label>
+                  <select class="select-box" id="ai-task-select" onchange="updatePromptLab()">
+                    <option value="thankyou">Write an interview thank-you email</option>
+                    <option value="notes">Summarize messy team meeting notes</option>
+                    <option value="flyer">Improve clarity of a community flyer</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="ai-tone-select">Tone &amp; Audience</label>
+                  <select class="select-box" id="ai-tone-select" onchange="updatePromptLab()">
+                    <option value="polite">Polite and professional (for a hiring manager)</option>
+                    <option value="simple">Short and easy to read (bullet points)</option>
+                    <option value="welcoming">Warm and welcoming (for adult learners)</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="ai-detail-input">Key Detail to Include (no private info!)</label>
+                  <input type="text" class="input-box" id="ai-detail-input" value="Front Desk Assistant position, Tuesday morning interview" oninput="updatePromptLab()">
+                </div>
+              </div>
+
+              <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+                <div class="callout" style="background: var(--chip-alert-bg); border-left-color: var(--error); color: var(--error);">
+                  <strong>Vague Prompt (Less Helpful):</strong>
+                  <div id="vague-prompt-text" style="margin-top: var(--space-xs);">Write an email.</div>
+                </div>
+                <div class="callout">
+                  <strong>Your Clear Prompt (Strong Guidance):</strong>
+                  <div id="clear-prompt-text" style="margin-top: var(--space-xs);"></div>
+                </div>
+                <div class="panel" style="background: var(--background); box-shadow: none;">
+                  <div class="field-label">Sample Improved Output</div>
+                  <p id="ai-output-preview" style="margin-top: var(--space-xs);"></p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Activity 3.3 & 3.4: Accuracy Verification + Privacy & Safety -->
+          <div class="two-col">
+            <article class="panel">
+              <div class="lab-header">
+                <div>
+                  <div class="kicker">Hands-on Activity 3.3</div>
+                  <h3 class="card-title">Accuracy Verification Challenge</h3>
+                </div>
+                <span class="chip" data-status="info" id="u3-a2-chip">0 / 2 verified</span>
+              </div>
+              <p>
+                AI tools can sometimes make up details. Compare the Gemini AI draft below against our real RALC facts, and click the <strong>2 highlighted claims</strong> to verify and fix them:
+              </p>
+              <div class="callout" style="margin-top: var(--space-sm); font-size: 0.9375rem;">
+                <strong>Reliable Source Facts:</strong> Riverside Adult Learning Center&rsquo;s program has <strong>4 units</strong> and welcomes <strong>beginners with any level of technology experience</strong>.
+              </div>
+              <div class="panel" style="background: var(--background); box-shadow: none; margin-top: var(--space-md); line-height: 1.9;">
+                Welcome to Riverside Adult Learning Center! Our Digital Workplace Skills Program includes
+                <button type="button" class="fact-claim" id="fact-1" onclick="fixFactClaim('fact1')">10 advanced coding units</button>
+                and requires
+                <button type="button" class="fact-claim" id="fact-2" onclick="fixFactClaim('fact2')">5 years of IT work experience</button>
+                before joining.
+              </div>
+              <div id="u3-fact-feedback" class="feedback-box ok" style="margin-top: var(--space-md);"></div>
+            </article>
+
+            <article class="panel">
+              <div class="lab-header">
+                <div>
+                  <div class="kicker">Hands-on Activity 3.4</div>
+                  <h3 class="card-title">AI Privacy &amp; Safety Practice</h3>
+                </div>
+                <span class="chip" data-status="info" id="u3-a3-chip">0 / 2 removed</span>
+              </div>
+              <p>
+                Before typing a prompt into Gemini AI, remove any private personal details. Click the <strong>2 sensitive details</strong> below to replace them with safe placeholders:
+              </p>
+              <div class="callout" style="margin-top: var(--space-md); line-height: 2;">
+                &ldquo;Please proofread a cover letter for
+                <button type="button" class="redact-token" id="ai-priv-safe" onclick="toggleAiPrivacy('safe')">an Office Assistant job</button>.
+                My phone is
+                <button type="button" class="redact-token" id="ai-priv-1" onclick="toggleAiPrivacy('p1')">555-019-8421</button>
+                and my bank routing number for payroll is
+                <button type="button" class="redact-token" id="ai-priv-2" onclick="toggleAiPrivacy('p2')">121000358</button>.&rdquo;
+              </div>
+              <div id="u3-privacy-feedback" class="feedback-box ok" style="margin-top: var(--space-md);"></div>
+            </article>
+          </div>
+
+          <!-- Unit 3 Interactive Knowledge Check -->
+          <section class="quiz-block" aria-labelledby="u3-quiz-title">
+            <div class="lab-header" style="margin-bottom: 0;">
+              <div>
+                <div class="kicker">Unit 3 Interactive Check</div>
+                <h3 class="card-title" id="u3-quiz-title">Check Your Understanding</h3>
+              </div>
+              <span class="chip" data-status="info" id="u3-quiz-chip">0 / 3 answered</span>
+            </div>
+            <div id="quiz-container-unit3"></div>
+          </section>
+
+          <div class="unit-footer-nav">
+            <button type="button" class="btn btn-secondary" onclick="switchView('unit2')">
+              <i data-lucide="arrow-left" aria-hidden="true"></i>
+              <span>Previous: Unit 2</span>
+            </button>
+            <button type="button" class="btn" onclick="switchView('unit4')">
+              <span>Continue to Unit 4: Capstone Portfolio</span>
+              <i data-lucide="arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 4: UNIT 4 CAPSTONE PORTFOLIO ==================== -->
+        <section id="view-unit4" class="unit-view" aria-labelledby="unit4-heading">
+          <div class="status-card">
+            <div class="progress-row" style="flex-wrap: wrap;">
+              <div>
+                <div class="kicker">Unit 4 &bull; Capstone Portfolio</div>
+                <h2 class="section-title" id="unit4-heading">Bring Your Skills Together &amp; Share Safely</h2>
+              </div>
+              <span class="chip" data-status="info" id="unit4-status-chip">0 / 4 tasks complete</span>
+            </div>
+            <p style="margin-top: var(--space-sm);">
+              <strong>Focus:</strong> Bring everything together by creating a digital portfolio to showcase your skills and projects.
+            </p>
+            <div class="card-grid" style="margin-top: var(--space-md);">
+              <div class="callout"><strong>1. Construct an introduction:</strong> Create an &ldquo;About Me&rdquo; section with your background and goals.</div>
+              <div class="callout"><strong>2. Showcase digital projects:</strong> Organize your website, Drive, and AI work in one place.</div>
+              <div class="callout"><strong>3. Reflect on skill development:</strong> Evaluate your learning progress and skill growth.</div>
+              <div class="callout"><strong>4. Share work safely:</strong> Configure safe sharing settings before sharing your portfolio link.</div>
+            </div>
+          </div>
+
+          <div class="asymmetric-grid">
+            <!-- Left Column: Portfolio Builder Inputs -->
+            <div style="display: flex; flex-direction: column; gap: var(--space-lg);">
+              <!-- Activity 4.1: About Me Drafting Session -->
+              <article class="panel">
+                <div class="lab-header">
+                  <div>
+                    <div class="kicker">Hands-on Activity 4.1</div>
+                    <h3 class="card-title">&ldquo;About Me&rdquo; Drafting Session</h3>
+                  </div>
+                  <span class="chip" data-status="info" id="u4-a1-chip">Drafting</span>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+                  <div class="field-group">
+                    <label class="field-label" for="cap-name">Your Display Name (First Name or Full Name)</label>
+                    <input type="text" class="input-box" id="cap-name" placeholder="Example: Elena Morales" oninput="updateCapstone()">
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="cap-goal">Your Career or Learning Goal</label>
+                    <input type="text" class="input-box" id="cap-goal" placeholder="Example: Returning to office administration work" oninput="updateCapstone()">
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="cap-bio">Short Introduction (1&ndash;2 sentences about your strengths)</label>
+                    <textarea class="textarea-box" id="cap-bio" placeholder="Example: I enjoy helping people solve problems and recently built digital organization and AI communication skills at Riverside Adult Learning Center." oninput="updateCapstone()"></textarea>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Activity 4.2: Portfolio Assembly -->
+              <article class="panel">
+                <div class="lab-header">
+                  <div>
+                    <div class="kicker">Hands-on Activity 4.2</div>
+                    <h3 class="card-title">Portfolio Assembly</h3>
+                  </div>
+                  <span class="chip" data-status="info" id="u4-a2-chip">0 selected</span>
+                </div>
+                <p>Select the projects you want to feature in your Digital Portfolio:</p>
+                <div style="display: flex; flex-direction: column; gap: var(--space-sm); margin-top: var(--space-sm);">
+                  <label class="step-item" style="cursor: pointer;">
+                    <input type="checkbox" id="proj-1" onchange="updateCapstone()" style="width: 22px; height: 22px;">
+                    <span><strong>Unit 1 Project:</strong> Accessible Web Page Layout &amp; Clear Links</span>
+                  </label>
+                  <label class="step-item" style="cursor: pointer;">
+                    <input type="checkbox" id="proj-2" onchange="updateCapstone()" style="width: 22px; height: 22px;">
+                    <span><strong>Unit 2 Project:</strong> Organized Google Drive Folder &amp; Sharing Plan</span>
+                  </label>
+                  <label class="step-item" style="cursor: pointer;">
+                    <input type="checkbox" id="proj-3" onchange="updateCapstone()" style="width: 22px; height: 22px;">
+                    <span><strong>Unit 3 Project:</strong> Clear Gemini AI Prompt &amp; Fact-Checked Email</span>
+                  </label>
+                </div>
+              </article>
+
+              <!-- Activity 4.3: Guided Reflection -->
+              <article class="panel">
+                <div class="lab-header">
+                  <div>
+                    <div class="kicker">Hands-on Activity 4.3</div>
+                    <h3 class="card-title">Guided Reflection Activity</h3>
+                  </div>
+                  <span class="chip" data-status="info" id="u4-a3-chip">Drafting</span>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+                  <div class="field-group">
+                    <label class="field-label" for="cap-reflect-skill">One digital skill I feel much more confident using now:</label>
+                    <input type="text" class="input-box" id="cap-reflect-skill" placeholder="Example: Organizing Google Drive folders and checking sharing permissions" oninput="updateCapstone()">
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="cap-reflect-next">How I plan to use these skills at work or in daily life:</label>
+                    <textarea class="textarea-box" id="cap-reflect-next" placeholder="Example: I will use clear prompts to draft job emails and keep my application documents organized." oninput="updateCapstone()"></textarea>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Right Column: Live Portfolio Preview + Final Sharing Check -->
+            <div style="display: flex; flex-direction: column; gap: var(--space-lg);">
+              <aside class="status-card" aria-label="Live Capstone Portfolio Preview">
+                <div class="kicker">Live Digital Portfolio Preview</div>
+                <h3 class="section-title" id="preview-name">Your Name Here</h3>
+                <p id="preview-goal" style="color: var(--primary); font-weight: 700; margin-top: var(--space-xs);">Your career or learning goal will appear here.</p>
+                <hr style="border: 0; border-top: 1px solid var(--outline-variant); margin: var(--space-md) 0;">
+                <h4 class="card-title">About Me</h4>
+                <p id="preview-bio" style="margin-top: var(--space-xs); color: var(--on-surface-variant);">
+                  Fill in the &ldquo;About Me&rdquo; fields on the left to build your personal introduction.
+                </p>
+
+                <h4 class="card-title" style="margin-top: var(--space-md);">Featured Skills &amp; Projects</h4>
+                <ul id="preview-projects" style="margin: var(--space-xs) 0 0 var(--space-lg); padding: 0; color: var(--on-surface-variant);">
+                  <li>Select projects in Activity 4.2 to add them here.</li>
+                </ul>
+
+                <h4 class="card-title" style="margin-top: var(--space-md);">Learning Reflection</h4>
+                <p id="preview-reflection" style="margin-top: var(--space-xs); color: var(--on-surface-variant);">
+                  Complete the guided reflection prompts to include your learning story.
+                </p>
+
+                <div class="btn-row" style="margin-top: var(--space-lg);">
+                  <button type="button" class="btn btn-secondary" onclick="downloadPortfolioDraft()">
+                    <i data-lucide="file-text" aria-hidden="true"></i>
+                    <span>Download Portfolio Text (.txt)</span>
+                  </button>
+                </div>
+              </aside>
+
+              <!-- Activity 4.4: Final Sharing Check -->
+              <article class="panel">
+                <div class="lab-header">
+                  <div>
+                    <div class="kicker">Hands-on Activity 4.4</div>
+                    <h3 class="card-title">Final Safe Sharing Check</h3>
+                  </div>
+                  <span class="chip" data-status="info" id="u4-a4-chip">Pending</span>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: var(--space-sm);">
+                  <label class="step-item" style="cursor: pointer;">
+                    <input type="checkbox" id="share-chk-1" onchange="updateCapstone()" style="width: 22px; height: 22px;">
+                    <span>I removed private personal details (home street address, SSN, phone if public).</span>
+                  </label>
+                  <div class="field-group" style="margin-top: var(--space-xs);">
+                    <label class="field-label" for="cap-share-role">External Portfolio Link Access Level</label>
+                    <select class="select-box" id="cap-share-role" onchange="updateCapstone()">
+                      <option value="">Choose sharing setting&hellip;</option>
+                      <option value="Viewer">Anyone with the link: Viewer (Read Only)</option>
+                      <option value="Editor">Anyone with the link: Editor (Can Change My Work)</option>
+                    </select>
+                  </div>
+                </div>
+                <div id="u4-share-feedback" class="feedback-box ok" style="margin-top: var(--space-md);"></div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Unit 4 Interactive Knowledge Check -->
+          <section class="quiz-block" aria-labelledby="u4-quiz-title">
+            <div class="lab-header" style="margin-bottom: 0;">
+              <div>
+                <div class="kicker">Unit 4 Interactive Check</div>
+                <h3 class="card-title" id="u4-quiz-title">Check Your Understanding</h3>
+              </div>
+              <span class="chip" data-status="info" id="u4-quiz-chip">0 / 2 answered</span>
+            </div>
+            <div id="quiz-container-unit4"></div>
+          </section>
+
+          <div class="unit-footer-nav">
+            <button type="button" class="btn btn-secondary" onclick="switchView('unit3')">
+              <i data-lucide="arrow-left" aria-hidden="true"></i>
+              <span>Previous: Unit 3</span>
+            </button>
+            <button type="button" class="btn" onclick="switchView('overview')">
+              <span>Review Full Progress on Overview</span>
+              <i data-lucide="check-circle" aria-hidden="true"></i>
+            </button>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 5: GLOSSARY ==================== -->
+        <section id="view-glossary" class="unit-view" aria-labelledby="glossary-heading">
+          <div class="status-card">
+            <div class="kicker">Program Reference</div>
+            <h2 class="section-title" id="glossary-heading">Digital Workplace Skills Glossary</h2>
+            <p style="margin-top: var(--space-xs);">
+              Review all 15 key terms from the Riverside Adult Learning Center curriculum. Search by word or filter by unit.
+            </p>
+            <div class="two-col" style="margin-top: var(--space-md);">
+              <div class="field-group">
+                <label class="field-label" for="glossary-search">Search a term or definition</label>
+                <input type="text" class="input-box" id="glossary-search" placeholder="Type a word like URL, Prompt, or Viewer..." oninput="renderGlossary()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="glossary-unit-filter">Filter by Unit</label>
+                <select class="select-box" id="glossary-unit-filter" onchange="renderGlossary()">
+                  <option value="all">All Units (15 terms)</option>
+                  <option value="Unit 1">Unit 1: Digital Foundations</option>
+                  <option value="Unit 2">Unit 2: Google Workspace</option>
+                  <option value="Unit 3">Unit 3: Gemini AI</option>
+                  <option value="Unit 4">Unit 4: Capstone Portfolio</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-grid" id="glossary-grid"></div>
+
+          <div class="unit-footer-nav">
+            <button type="button" class="btn btn-secondary" onclick="switchView('overview')">
+              <i data-lucide="arrow-left" aria-hidden="true"></i>
+              <span>Back to Program Overview</span>
+            </button>
+          </div>
+        </section>
+      </main>
+
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // ==================== CURRICULUM DATA (GROUNDED IN SOURCES) ====================
+    const GLOSSARY_TERMS = [
+      { term: `Accessibility`, unit: `Unit 1`, def: `This is the practice of making web pages clear, readable, and easy for all people to use.` },
+      { term: `Headings`, unit: `Unit 1`, def: `These are clear text titles used to organize page sections and make digital information easy to read.` },
+      { term: `Links`, unit: `Unit 1`, def: `These are clickable words or address texts used to connect page sections and navigate between web pages.` },
+      { term: `Navigation`, unit: `Unit 1`, def: `This is the process of moving through a website using menus, links, and organized page sections.` },
+      { term: `URL`, unit: `Unit 1`, def: `This is a standard website address used to locate and open web pages on the internet.` },
+      { term: `Commenter`, unit: `Unit 2`, def: `This is a sharing access level in Google Drive that allows someone to read your file and add feedback without changing your work.` },
+      { term: `Editor`, unit: `Unit 2`, def: `This is a sharing permission level in Google Drive that allows someone to make direct changes to your file.` },
+      { term: `Google Drive`, unit: `Unit 2`, def: `This is a cloud storage tool used to create, name, and organize digital files and folders.` },
+      { term: `Privacy`, unit: `Unit 2`, def: `This is the act of protecting personal and sensitive information when storing files, sharing documents, or using AI tools.` },
+      { term: `Version History`, unit: `Unit 2`, def: `This is a tool in Google Drive used to inspect past document changes and retrieve earlier work.` },
+      { term: `Viewer`, unit: `Unit 2`, def: `This is a sharing access level in Google Drive that lets someone read a document without editing it or adding comments.` },
+      { term: `Gemini AI`, unit: `Unit 3`, def: `This is an artificial intelligence tool used to generate ideas, draft new text, and improve written workplace content.` },
+      { term: `Prompt`, unit: `Unit 3`, def: `This is a clear written instruction given to guide an artificial intelligence tool.` },
+      { term: `Digital Portfolio`, unit: `Unit 4`, def: `This is an organized collection of projects and web pages created to showcase your technology skills and learning progress.` },
+      { term: `Reflection`, unit: `Unit 4`, def: `This is a simple written task where you evaluate your learning growth and progress.` }
+    ];
+
+    const QUIZZES = {
+      unit1: [
+        {
+          id: `u1q1`,
+          prompt: `1. What is a URL?`,
+          options: [
+            `A standard website address used to locate and open web pages on the internet`,
+            `A private password stored inside Google Drive`,
+            `An instruction written for Gemini AI`
+          ],
+          correct: 0,
+          explainOk: `Correct! A URL is a standard website address that tells your browser which site and page to open.`,
+          explainWrong: `Not quite. Think about what you type into a browser bar to open a page: a URL is a standard website address.`
+        },
+        {
+          id: `u1q2`,
+          prompt: `2. Which link text is clearest and most accessible for all readers?`,
+          options: [
+            `Click here`,
+            `Read more`,
+            `Download the Tuesday Evening Class Schedule`
+          ],
+          correct: 2,
+          explainOk: `Great choice! Descriptive link text tells every reader exactly where the link goes before they click.`,
+          explainWrong: `Try again. Vague phrases like "Click here" do not tell people what page or file the link opens.`
+        },
+        {
+          id: `u1q3`,
+          prompt: `3. Why do we use clear headings on a web page?`,
+          options: [
+            `To hide navigation menus from visitors`,
+            `To organize page sections and make digital information easy to read`,
+            `To replace website addresses`
+          ],
+          correct: 1,
+          explainOk: `Yes! Clear headings break information into sections so anyone can scan and read the page easily.`,
+          explainWrong: `Almost! Headings exist to organize page sections and improve readability for all visitors.`
+        }
+      ],
+      unit2: [
+        {
+          id: `u2q1`,
+          prompt: `1. You want a classmate to leave feedback on your draft without changing your words directly. Which Google Drive role should you pick?`,
+          options: [`Viewer`, `Commenter`, `Editor`],
+          correct: 1,
+          explainOk: `Spot on! Commenter lets someone read your file and add helpful feedback without changing your text.`,
+          explainWrong: `Check the roles again: Viewer can only read, Editor can change your text directly, and Commenter adds feedback without editing.`
+        },
+        {
+          id: `u2q2`,
+          prompt: `2. What should you always check before sharing a Google Drive document with others?`,
+          options: [
+            `Check for and protect any private or personal information`,
+            `Delete all headings so the page looks shorter`,
+            `Give everyone Editor access just in case`
+          ],
+          correct: 0,
+          explainOk: `Exactly right! Always review documents to protect private information before clicking Share.`,
+          explainWrong: `Be careful—protecting personal and private information before sharing is a key safety step.`
+        },
+        {
+          id: `u2q3`,
+          prompt: `3. Which Google Drive tool helps you inspect past document edits and bring back earlier work?`,
+          options: [`Prompt Builder`, `Version History`, `Link Formatting`],
+          correct: 1,
+          explainOk: `Correct! Version History lets you review saved revisions and restore an earlier version anytime.`,
+          explainWrong: `Try again. In Google Drive, Version History tracks past edits so you can retrieve earlier work.`
+        }
+      ],
+      unit3: [
+        {
+          id: `u3q1`,
+          prompt: `1. What makes an effective prompt for Gemini AI?`,
+          options: [
+            `One vague word like "Email"`,
+            `Clear, detailed instructions about the task, tone, and audience`,
+            `Including your home street address and bank details`
+          ],
+          correct: 1,
+          explainOk: `Well done! Specific instructions help Gemini AI create useful, accurate workplace writing.`,
+          explainWrong: `Not quite. Clear, detailed instructions guide AI tools best—and never include private information.`
+        },
+        {
+          id: `u3q2`,
+          prompt: `2. After Gemini AI generates a paragraph for a workplace flyer, what is your next step?`,
+          options: [
+            `Verify the response for correctness and factual accuracy`,
+            `Publish it immediately without reading it`,
+            `Share your password with the AI tool`
+          ],
+          correct: 0,
+          explainOk: `Yes! Always fact-check AI-generated text against reliable sources before sharing it.`,
+          explainWrong: `Remember to check AI answers carefully—verifying factual accuracy ensures your work stays trustworthy.`
+        },
+        {
+          id: `u3q3`,
+          prompt: `3. Which item should you REMOVE before typing a prompt into an AI tool?`,
+          options: [
+            `The tone you want (for example, polite and clear)`,
+            `Your personal phone number or ID number`,
+            `The topic of your workplace email`
+          ],
+          correct: 1,
+          explainOk: `Great catch! Removing personal and sensitive details keeps your privacy safe when using AI.`,
+          explainWrong: `Careful! Tone and topic are safe to share, while personal phone numbers or ID numbers must be kept private.`
+        }
+      ],
+      unit4: [
+        {
+          id: `u4q1`,
+          prompt: `1. Why do we include a Guided Reflection in our Digital Portfolio?`,
+          options: [
+            `To evaluate our learning growth, progress, and newfound digital skills`,
+            `To hide our completed projects from view`,
+            `To let strangers edit our portfolio pages`
+          ],
+          correct: 0,
+          explainOk: `Exactly! Reflection helps you recognize how far you have come and explain your skills clearly to others.`,
+          explainWrong: `Think about the goal of a reflection: it helps you evaluate your learning progress and digital skill growth.`
+        },
+        {
+          id: `u4q2`,
+          prompt: `2. When you are ready to share your completed Digital Portfolio link with an employer, which access setting is safest?`,
+          options: [
+            `Editor (anyone can change your portfolio)`,
+            `Viewer (people can read your portfolio without editing it)`,
+            `Leave private personal IDs inside the public page`
+          ],
+          correct: 1,
+          explainOk: `Congratulations! Viewer access lets employers read and admire your work while keeping your portfolio safe.`,
+          explainWrong: `Remember Unit 2 and Unit 4: Viewer access protects your work from accidental or unwanted edits.`
+        }
+      ]
+    };
+
+    // ==================== APPLICATION STATE ====================
+    let appState = {
+      activeView: `overview`,
+      u1: {
+        urlParts: { protocol: false, domain: false, path: false },
+        zones: { menu: false, heading: false, link: false },
+        layout: { headings: false, links: false, menu: false },
+        audit: { a1: false, a2: false, a3: false },
+        quiz: {}
+      },
+      u2: {
+        drive: { q1: ``, q2: ``, q3: `` },
+        share: { s1: ``, s2: ``, s3: `` },
+        privacy: { bad1: false, bad2: false, safe1: false, safe2: false },
+        versionRestored: ``,
+        quiz: {}
+      },
+      u3: {
+        promptLabVisited: false,
+        aiTask: `thankyou`,
+        aiTone: `polite`,
+        aiDetail: `Front Desk Assistant position, Tuesday morning interview`,
+        facts: { fact1: false, fact2: false },
+        privacy: { p1: false, p2: false, safe: false },
+        quiz: {}
+      },
+      u4: {
+        name: ``,
+        goal: ``,
+        bio: ``,
+        projects: { p1: false, p2: false, p3: false },
+        reflectSkill: ``,
+        reflectNext: ``,
+        shareCheck1: false,
+        shareRole: ``,
+        quiz: {}
+      }
+    };
+
+    // ==================== PERSISTENCE HELPERS ====================
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Safe fallback in isolated environments
+      }
+    }
+
+    function mergeSavedState(saved) {
+      if (!saved || typeof saved !== `object`) return;
+      if (saved.activeView) appState.activeView = saved.activeView;
+      if (saved.u1) {
+        appState.u1.urlParts = Object.assign({}, appState.u1.urlParts, saved.u1.urlParts || {});
+        appState.u1.zones = Object.assign({}, appState.u1.zones, saved.u1.zones || {});
+        appState.u1.layout = Object.assign({}, appState.u1.layout, saved.u1.layout || {});
+        appState.u1.audit = Object.assign({}, appState.u1.audit, saved.u1.audit || {});
+        appState.u1.quiz = Object.assign({}, saved.u1.quiz || {});
+      }
+      if (saved.u2) {
+        appState.u2.drive = Object.assign({}, appState.u2.drive, saved.u2.drive || {});
+        appState.u2.share = Object.assign({}, appState.u2.share, saved.u2.share || {});
+        appState.u2.privacy = Object.assign({}, appState.u2.privacy, saved.u2.privacy || {});
+        if (saved.u2.versionRestored) appState.u2.versionRestored = saved.u2.versionRestored;
+        appState.u2.quiz = Object.assign({}, saved.u2.quiz || {});
+      }
+      if (saved.u3) {
+        appState.u3.promptLabVisited = Boolean(saved.u3.promptLabVisited);
+        if (saved.u3.aiTask) appState.u3.aiTask = saved.u3.aiTask;
+        if (saved.u3.aiTone) appState.u3.aiTone = saved.u3.aiTone;
+        if (typeof saved.u3.aiDetail === `string`) appState.u3.aiDetail = saved.u3.aiDetail;
+        appState.u3.facts = Object.assign({}, appState.u3.facts, saved.u3.facts || {});
+        appState.u3.privacy = Object.assign({}, appState.u3.privacy, saved.u3.privacy || {});
+        appState.u3.quiz = Object.assign({}, saved.u3.quiz || {});
+      }
+      if (saved.u4) {
+        if (typeof saved.u4.name === `string`) appState.u4.name = saved.u4.name;
+        if (typeof saved.u4.goal === `string`) appState.u4.goal = saved.u4.goal;
+        if (typeof saved.u4.bio === `string`) appState.u4.bio = saved.u4.bio;
+        appState.u4.projects = Object.assign({}, appState.u4.projects, saved.u4.projects || {});
+        if (typeof saved.u4.reflectSkill === `string`) appState.u4.reflectSkill = saved.u4.reflectSkill;
+        if (typeof saved.u4.reflectNext === `string`) appState.u4.reflectNext = saved.u4.reflectNext;
+        appState.u4.shareCheck1 = Boolean(saved.u4.shareCheck1);
+        if (typeof saved.u4.shareRole === `string`) appState.u4.shareRole = saved.u4.shareRole;
+        appState.u4.quiz = Object.assign({}, saved.u4.quiz || {});
+      }
+    }
+
+    // ==================== NAVIGATION ====================
+    function switchView(viewName) {
+      const views = [`overview`, `unit1`, `unit2`, `unit3`, `unit4`, `glossary`];
+      if (!views.includes(viewName)) return;
+      appState.activeView = viewName;
+      views.forEach((v) => {
+        const sec = document.getElementById(`view-` + v);
+        const btn = document.getElementById(`nav-` + v);
+        if (sec) sec.classList.toggle(`active`, v === viewName);
+        if (btn) {
+          if (v === viewName) btn.setAttribute(`aria-current`, `page`);
+          else btn.removeAttribute(`aria-current`);
+        }
+      });
+      const main = document.getElementById(`main-content`);
+      if (main) main.scrollIntoView({ behavior: `smooth`, block: `start` });
+      saveState();
+    }
+
+    // ==================== UNIT 1 INTERACTIONS ====================
+    function inspectUrlPart(part) {
+      appState.u1.urlParts[part] = true;
+      renderUnit1();
+      const out = document.getElementById(`url-inspector-output`);
+      if (!out) return;
+      if (part === `protocol`) {
+        out.innerHTML = `<strong>https:// (Protocol):</strong> Shows the website uses a secure connection to keep your browsing safe.`;
+      } else if (part === `domain`) {
+        out.innerHTML = `<strong>www.example.com (Website Domain):</strong> The main home name of the organization or website you are visiting.`;
+      } else if (part === `path`) {
+        out.innerHTML = `<strong>/digital-skills/unit-1 (Page Path):</strong> Points to the specific section and page inside that website.`;
+      }
+      updateAllProgress();
+      saveState();
+    }
+
+    function identifyPageZone(zone) {
+      appState.u1.zones[zone] = true;
+      renderUnit1();
+      const fb = document.getElementById(`zone-feedback`);
+      if (fb) {
+        fb.classList.add(`visible`);
+        if (zone === `menu`) {
+          fb.textContent = `Identified Navigation Menu! Menus sit near the top so visitors can move smoothly between website sections.`;
+        } else if (zone === `heading`) {
+          fb.textContent = `Identified Main Heading! Clear headings tell visitors right away what the page is about.`;
+        } else {
+          fb.textContent = `Identified Descriptive Link! Notice it says "Spring Class Schedule & Registration Guide" instead of "Click here".`;
+        }
+      }
+      updateAllProgress();
+      saveState();
+    }
+
+    function updateLayoutLab() {
+      const h = document.getElementById(`chk-u1-headings`);
+      const l = document.getElementById(`chk-u1-links`);
+      const m = document.getElementById(`chk-u1-menu`);
+      appState.u1.layout.headings = Boolean(h && h.checked);
+      appState.u1.layout.links = Boolean(l && l.checked);
+      appState.u1.layout.menu = Boolean(m && m.checked);
+      renderUnit1LayoutPreview();
+      updateAllProgress();
+      saveState();
+    }
+
+    function renderUnit1LayoutPreview() {
+      const box = document.getElementById(`u1-layout-preview`);
+      if (!box) return;
+      const { headings, links, menu } = appState.u1.layout;
+      let html = ``;
+      if (menu) {
+        html += `<div style="background: var(--primary-container); color: var(--on-primary-container); padding: var(--space-xs) var(--space-sm); border-radius: var(--rounded); font-weight: 700; font-size: 0.875rem; margin-bottom: var(--space-sm);">Menu: Home &bull; Workshops &bull; Support</div>`;
+      }
+      if (headings) {
+        html += `<div style="font-family: var(--font-headline); font-weight: 800; font-size: 1.15rem; color: var(--primary);">Workshop Schedule</div>`;
+      }
+      html += `<p style="margin: var(--space-xs) 0;">Digital Skills meets Tuesdays at 6:00 PM in Room 204.</p>`;
+      if (headings) {
+        html += `<div style="font-family: var(--font-headline); font-weight: 800; font-size: 1.05rem; color: var(--primary); margin-top: var(--space-sm);">How to Join</div>`;
+      }
+      if (links) {
+        html += `<p style="margin: var(--space-xs) 0 0 0;">Find the building entrance: <strong style="color: var(--primary); text-decoration: underline;">Open the Computer Lab Map</strong>.</p>`;
+      } else {
+        html += `<p style="margin: var(--space-xs) 0 0 0; color: var(--on-surface-variant);">For directions, <span style="text-decoration: underline;">click here</span>.</p>`;
+      }
+      box.innerHTML = html;
+
+      const chip = document.getElementById(`u1-a2-chip`);
+      if (chip) {
+        const count = [headings, links, menu].filter(Boolean).length;
+        if (count === 3) {
+          chip.dataset.status = ``;
+          chip.textContent = `Complete (3/3)`;
+        } else {
+          chip.dataset.status = `info`;
+          chip.textContent = `${count} / 3 applied`;
+        }
+      }
+    }
+
+    function updateUsabilityAudit() {
+      const c1 = document.getElementById(`audit-1`);
+      const c2 = document.getElementById(`audit-2`);
+      const c3 = document.getElementById(`audit-3`);
+      appState.u1.audit.a1 = Boolean(c1 && c1.checked);
+      appState.u1.audit.a2 = Boolean(c2 && c2.checked);
+      appState.u1.audit.a3 = Boolean(c3 && c3.checked);
+      renderUnit1Audit();
+      updateAllProgress();
+      saveState();
+    }
+
+    function renderUnit1Audit() {
+      const { a1, a2, a3 } = appState.u1.audit;
+      const count = [a1, a2, a3].filter(Boolean).length;
+      const chip = document.getElementById(`u1-a3-chip`);
+      const fb = document.getElementById(`u1-audit-feedback`);
+      if (chip) {
+        chip.dataset.status = count === 3 ? `` : `info`;
+        chip.textContent = count === 3 ? `Audit Passed (3/3)` : `${count} / 3 checks`;
+      }
+      if (fb) {
+        if (count === 3) {
+          fb.classList.add(`visible`);
+          fb.textContent = `Great audit! High contrast, clear headings, and descriptive links make web pages usable for every visitor.`;
+        } else {
+          fb.classList.remove(`visible`);
+        }
+      }
+    }
+
+    function renderUnit1() {
+      const segs = [`protocol`, `domain`, `path`];
+      segs.forEach((s) => {
+        const el = document.getElementById(`url-seg-` + s);
+        if (el) el.classList.toggle(`selected`, Boolean(appState.u1.urlParts[s]));
+      });
+      const zones = [`menu`, `heading`, `link`];
+      zones.forEach((z) => {
+        const el = document.getElementById(`zone-` + z);
+        if (el) el.classList.toggle(`identified`, Boolean(appState.u1.zones[z]));
+      });
+      const done1 = segs.every((s) => appState.u1.urlParts[s]) && zones.every((z) => appState.u1.zones[z]);
+      const chip1 = document.getElementById(`u1-a1-chip`);
+      if (chip1) {
+        const total = segs.filter((s) => appState.u1.urlParts[s]).length + zones.filter((z) => appState.u1.zones[z]).length;
+        chip1.dataset.status = done1 ? `` : `info`;
+        chip1.textContent = done1 ? `Complete (6/6)` : `${total} / 6 explored`;
+      }
+      const h = document.getElementById(`chk-u1-headings`);
+      const l = document.getElementById(`chk-u1-links`);
+      const m = document.getElementById(`chk-u1-menu`);
+      if (h) h.checked = Boolean(appState.u1.layout.headings);
+      if (l) l.checked = Boolean(appState.u1.layout.links);
+      if (m) m.checked = Boolean(appState.u1.layout.menu);
+      renderUnit1LayoutPreview();
+
+      const c1 = document.getElementById(`audit-1`);
+      const c2 = document.getElementById(`audit-2`);
+      const c3 = document.getElementById(`audit-3`);
+      if (c1) c1.checked = Boolean(appState.u1.audit.a1);
+      if (c2) c2.checked = Boolean(appState.u1.audit.a2);
+      if (c3) c3.checked = Boolean(appState.u1.audit.a3);
+      renderUnit1Audit();
+    }
+
+    // ==================== UNIT 2 INTERACTIONS ====================
+    function updateDriveLab() {
+      const q1 = document.getElementById(`drive-q1`);
+      const q2 = document.getElementById(`drive-q2`);
+      const q3 = document.getElementById(`drive-q3`);
+      appState.u2.drive.q1 = q1 ? q1.value : ``;
+      appState.u2.drive.q2 = q2 ? q2.value : ``;
+      appState.u2.drive.q3 = q3 ? q3.value : ``;
+      renderUnit2Drive();
+      updateAllProgress();
+      saveState();
+    }
+
+    function renderUnit2Drive() {
+      const { q1, q2, q3 } = appState.u2.drive;
+      const tree = document.getElementById(`drive-tree-preview`);
+      if (tree) {
+        const folders = {
+          'Job Applications': [],
+          'Class Practice': [],
+          'Personal Finances': []
+        };
+        if (q1 && folders[q1]) folders[q1].push(`2026-12-01_Resume_Maria.pdf`);
+        if (q2 && folders[q2]) folders[q2].push(`Unit1_Web_Layout_Draft.gdoc`);
+        if (q3 === `good`) folders[`Job Applications`].push(`2026-12_Cover_Letter_Office_Assistant`);
+        else if (q3 === `bad1`) folders[`Job Applications`].push(`Untitled document (4)`);
+        else if (q3 === `bad2`) folders[`Job Applications`].push(`letter_FINAL_final2`);
+
+        tree.innerHTML = Object.keys(folders).map((fname) => {
+          const filesHtml = folders[fname].length
+            ? folders[fname].map((f) => `<span class="drive-file-chip">${f}</span>`).join(``)
+            : `<span class="field-hint">No files placed here yet</span>`;
+          return `<div class="drive-folder"><div class="drive-folder-title"><span>Folder: ${fname}</span></div><div>${filesHtml}</div></div>`;
+        }).join(``);
+      }
+
+      const ok = q1 === `Job Applications` && q2 === `Class Practice` && q3 === `good`;
+      const chip = document.getElementById(`u2-a1-chip`);
+      const fb = document.getElementById(`u2-drive-feedback`);
+      if (chip) {
+        chip.dataset.status = ok ? `` : `info`;
+        chip.textContent = ok ? `Organized (3/3)` : `Organizing`;
+      }
+      if (fb) {
+        if (q1 || q2 || q3) {
+          fb.classList.add(`visible`);
+          if (ok) {
+            fb.className = `feedback-box visible ok`;
+            fb.textContent = `Clean structure! Every file is in the right folder and uses a clear date + topic filename.`;
+          } else {
+            fb.className = `feedback-box visible alert`;
+            fb.textContent = `Keep sorting: place the Resume in Job Applications, the Unit 1 Draft in Class Practice, and choose the dated Cover Letter name.`;
+          }
+        } else {
+          fb.classList.remove(`visible`);
+        }
+      }
+    }
+
+    function checkSharingSim() {
+      const s1 = document.getElementById(`share-s1`);
+      const s2 = document.getElementById(`share-s2`);
+      const s3 = document.getElementById(`share-s3`);
+      appState.u2.share.s1 = s1 ? s1.value : ``;
+      appState.u2.share.s2 = s2 ? s2.value : ``;
+      appState.u2.share.s3 = s3 ? s3.value : ``;
+      renderUnit2Share();
+      updateAllProgress();
+      saveState();
+    }
+
+    function renderUnit2Share() {
+      const { s1, s2, s3 } = appState.u2.share;
+      let score = 0;
+      if (s1 === `Viewer`) score++;
+      if (s2 === `Commenter`) score++;
+      if (s3 === `Editor`) score++;
+      const chip = document.getElementById(`u2-a2-chip`);
+      const fb = document.getElementById(`u2-share-feedback`);
+      if (chip) {
+        chip.dataset.status = score === 3 ? `` : `info`;
+        chip.textContent = score === 3 ? `All Safe (3/3)` : `${score} / 3 correct`;
+      }
+      if (fb) {
+        if (s1 || s2 || s3) {
+          fb.classList.add(`visible`);
+          if (score === 3) {
+            fb.className = `feedback-box visible ok`;
+            fb.textContent = `Excellent! Viewer protects final work, Commenter lets peers give feedback, and Editor allows co-writing.`;
+          } else {
+            fb.className = `feedback-box visible alert`;
+            fb.textContent = `Check each role: Hiring managers need Viewer (read only), reviewers need Commenter, and co-writers need Editor.`;
+          }
+        } else {
+          fb.classList.remove(`visible`);
+        }
+      }
+    }
+
+    function togglePrivacyItem(key) {
+      appState.u2.privacy[key] = !appState.u2.privacy[key];
+      renderUnit2Privacy();
+      updateAllProgress();
+      saveState();
+    }
+
+    function renderUnit2Privacy() {
+      const keys = [`bad1`, `bad2`, `safe1`, `safe2`];
+      keys.forEach((k) => {
+        const btn = document.getElementById(`priv-` + k);
+        if (btn) btn.classList.toggle(`redacted`, Boolean(appState.u2.privacy[k]));
+      });
+      const p = appState.u2.privacy;
+      const hiddenBad = (p.bad1 ? 1 : 0) + (p.bad2 ? 1 : 0);
+      const chip = document.getElementById(`u2-a3-chip`);
+      const fb = document.getElementById(`u2-privacy-feedback`);
+      if (chip) {
+        chip.dataset.status = (hiddenBad === 2 && !p.safe1 && !p.safe2) ? `` : `info`;
+        chip.textContent = `${hiddenBad} / 2 hidden`;
+      }
+      if (fb) {
+        if (p.safe1 || p.safe2) {
+          fb.className = `feedback-box visible alert`;
+          fb.textContent = `Careful: your name and digital skills are safe to share! Click only the Home Address and ID Number to hide them.`;
+        } else if (hiddenBad === 2) {
+          fb.className = `feedback-box visible ok`;
+          fb.textContent = `Safe to share! You protected the home address and ID number while keeping career skills visible.`;
+        } else {
+          fb.classList.remove(`visible`);
+        }
+      }
+    }
+
+    function restoreVersion(ver) {
+      appState.u2.versionRestored = ver;
+      renderUnit2Version();
+      updateAllProgress();
+      saveState();
+    }
+
+    function renderUnit2Version() {
+      const v = appState.u2.versionRestored;
+      const v3 = document.getElementById(`ver-3`);
+      const v2 = document.getElementById(`ver-2`);
+      const v1 = document.getElementById(`ver-1`);
+      [v1, v2, v3].forEach((b) => {
+        if (b) {
+          b.classList.remove(`selected-correct`, `selected-wrong`);
+        }
+      });
+      const chip = document.getElementById(`u2-a4-chip`);
+      const fb = document.getElementById(`u2-version-feedback`);
+      if (v === `v2`) {
+        if (v2) v2.classList.add(`selected-correct`);
+        if (chip) { chip.dataset.status = ``; chip.textContent = `Restored`; }
+        if (fb) {
+          fb.className = `feedback-box visible ok`;
+          fb.textContent = `Version restored! Opening the 10:05 AM revision brings back your workshop dates and contact info.`;
+        }
+      } else if (v === `v1` || v === `v3`) {
+        if (v === `v1` && v1) v1.classList.add(`selected-wrong`);
+        if (v === `v3` && v3) v3.classList.add(`selected-wrong`);
+        if (chip) { chip.dataset.status = `info`; chip.textContent = `Try another`; }
+        if (fb) {
+          fb.className = `feedback-box visible alert`;
+          fb.textContent = `Not that version—choose the 10:05 AM version that still contains both the workshop dates and contact info.`;
+        }
+      } else {
+        if (chip) { chip.dataset.status = `info`; chip.textContent = `Pending`; }
+        if (fb) fb.classList.remove(`visible`);
+      }
+    }
+
+    function renderUnit2() {
+      const q1 = document.getElementById(`drive-q1`);
+      const q2 = document.getElementById(`drive-q2`);
+      const q3 = document.getElementById(`drive-q3`);
+      if (q1) q1.value = appState.u2.drive.q1 || ``;
+      if (q2) q2.value = appState.u2.drive.q2 || ``;
+      if (q3) q3.value = appState.u2.drive.q3 || ``;
+      renderUnit2Drive();
+
+      const s1 = document.getElementById(`share-s1`);
+      const s2 = document.getElementById(`share-s2`);
+      const s3 = document.getElementById(`share-s3`);
+      if (s1) s1.value = appState.u2.share.s1 || ``;
+      if (s2) s2.value = appState.u2.share.s2 || ``;
+      if (s3) s3.value = appState.u2.share.s3 || ``;
+      renderUnit2Share();
+
+      renderUnit2Privacy();
+      renderUnit2Version();
+    }
+
+    // ==================== UNIT 3 INTERACTIONS ====================
+    function updatePromptLab() {
+      const t = document.getElementById(`ai-task-select`);
+      const tone = document.getElementById(`ai-tone-select`);
+      const det = document.getElementById(`ai-detail-input`);
+      appState.u3.promptLabVisited = true;
+      if (t) appState.u3.aiTask = t.value;
+      if (tone) appState.u3.aiTone = tone.value;
+      if (det) appState.u3.aiDetail = det.value;
+      renderUnit3PromptLab();
+      updateAllProgress();
+      saveState();
+    }
+
+    function renderUnit3PromptLab() {
+      const t = document.getElementById(`ai-task-select`);
+      const tone = document.getElementById(`ai-tone-select`);
+      const det = document.getElementById(`ai-detail-input`);
+      if (t) t.value = appState.u3.aiTask;
+      if (tone) tone.value = appState.u3.aiTone;
+      if (det) det.value = appState.u3.aiDetail;
+
+      const vagueMap = {
+        thankyou: `Write an email.`,
+        notes: `Fix my notes.`,
+        flyer: `Make a flyer.`
+      };
+      const taskLabel = {
+        thankyou: `Write a short thank-you email after a job interview`,
+        notes: `Summarize team meeting notes into clear action steps`,
+        flyer: `Rewrite a community workshop flyer so it is easy to read`
+      };
+      const toneLabel = {
+        polite: `polite and professional for a hiring manager`,
+        simple: `short with simple bullet points`,
+        welcoming: `warm and encouraging for adult beginners`
+      };
+      const detail = (appState.u3.aiDetail || `community workshop`).trim();
+
+      const vEl = document.getElementById(`vague-prompt-text`);
+      const cEl = document.getElementById(`clear-prompt-text`);
+      const outEl = document.getElementById(`ai-output-preview`);
+      if (vEl) vEl.textContent = vagueMap[appState.u3.aiTask] || `Help me write.`;
+      if (cEl) {
+        cEl.textContent = `${taskLabel[appState.u3.aiTask]}. Keep the tone ${toneLabel[appState.u3.aiTone]}. Include these details: ${detail}. Do not invent dates or facts.`;
+      }
+      if (outEl) {
+        if (appState.u3.aiTask === `thankyou`) {
+          outEl.textContent = `Subject: Thank you for today\u2019s conversation \u2014 Hello, thank you for meeting with me regarding the ${detail}. I appreciated learning about your team and look forward to next steps.`;
+        } else if (appState.u3.aiTask === `notes`) {
+          outEl.textContent = `Meeting Summary (${detail}): 1. Confirm Tuesday schedule. 2. Share Viewer link in Google Drive. 3. Review draft flyer before Friday.`;
+        } else {
+          outEl.textContent = `Join Us! (${detail}) \u2014 Learn step by step in a friendly, beginner-focused class. Everyone is welcome, no prior tech experience needed.`;
+        }
+      }
+      const chip = document.getElementById(`u3-a1-chip`);
+      if (chip) {
+        chip.dataset.status = appState.u3.promptLabVisited ? `` : `info`;
+        chip.textContent = appState.u3.promptLabVisited ? `Practiced` : `Try editing`;
+      }
+    }
+
+    function fixFactClaim(id) {
+      appState.u3.facts[id] = true;
+      renderUnit3Facts();
+      updateAllProgress();
+      saveState();
+    }
+
+    function renderUnit3Facts() {
+      const f1 = document.getElementById(`fact-1`);
+      const f2 = document.getElementById(`fact-2`);
+      if (f1) {
+        f1.classList.toggle(`corrected`, Boolean(appState.u3.facts.fact1));
+        f1.textContent = appState.u3.facts.fact1 ? `4 foundational units` : `10 advanced coding units`;
+      }
+      if (f2) {
+        f2.classList.toggle(`corrected`, Boolean(appState.u3.facts.fact2));
+        f2.textContent = appState.u3.facts.fact2 ? `no prior technology experience` : `5 years of IT work experience`;
+      }
+      const count = (appState.u3.facts.fact1 ? 1 : 0) + (appState.u3.facts.fact2 ? 1 : 0);
+      const chip = document.getElementById(`u3-a2-chip`);
+      const fb = document.getElementById(`u3-fact-feedback`);
+      if (chip) {
+        chip.dataset.status = count === 2 ? `` : `info`;
+        chip.textContent = count === 2 ? `Verified (2/2)` : `${count} / 2 verified`;
+      }
+      if (fb) {
+        if (count === 2) {
+          fb.className = `feedback-box visible ok`;
+          fb.textContent = `Fact-check complete! You caught both AI mistakes using reliable program facts.`;
+        } else {
+          fb.classList.remove(`visible`);
+        }
+      }
+    }
+
+    function toggleAiPrivacy(key) {
+      appState.u3.privacy[key] = !appState.u3.privacy[key];
+      renderUnit3Privacy();
+      updateAllProgress();
+      saveState();
+    }
+
+    function renderUnit3Privacy() {
+      const p1 = document.getElementById(`ai-priv-1`);
+      const p2 = document.getElementById(`ai-priv-2`);
+      const ps = document.getElementById(`ai-priv-safe`);
+      if (p1) {
+        p1.classList.toggle(`redacted`, Boolean(appState.u3.privacy.p1));
+        p1.textContent = appState.u3.privacy.p1 ? `[Phone Removed]` : `555-019-8421`;
+      }
+      if (p2) {
+        p2.classList.toggle(`redacted`, Boolean(appState.u3.privacy.p2));
+        p2.textContent = appState.u3.privacy.p2 ? `[Bank Routing Removed]` : `121000358`;
+      }
+      if (ps) {
+        ps.classList.toggle(`redacted`, Boolean(appState.u3.privacy.safe));
+      }
+      const count = (appState.u3.privacy.p1 ? 1 : 0) + (appState.u3.privacy.p2 ? 1 : 0);
+      const chip = document.getElementById(`u3-a3-chip`);
+      const fb = document.getElementById(`u3-privacy-feedback`);
+      if (chip) {
+        chip.dataset.status = (count === 2 && !appState.u3.privacy.safe) ? `` : `info`;
+        chip.textContent = `${count} / 2 removed`;
+      }
+      if (fb) {
+        if (appState.u3.privacy.safe) {
+          fb.className = `feedback-box visible alert`;
+          fb.textContent = `Job title is safe to share with AI! Remove only the personal phone number and bank routing number.`;
+        } else if (count === 2) {
+          fb.className = `feedback-box visible ok`;
+          fb.textContent = `Prompt is safe! Personal phone and banking numbers are removed before sending to AI.`;
+        } else {
+          fb.classList.remove(`visible`);
+        }
+      }
+    }
+
+    function renderUnit3() {
+      renderUnit3PromptLab();
+      renderUnit3Facts();
+      renderUnit3Privacy();
+    }
+
+    // ==================== UNIT 4 CAPSTONE INTERACTIONS ====================
+    function updateCapstone() {
+      const name = document.getElementById(`cap-name`);
+      const goal = document.getElementById(`cap-goal`);
+      const bio = document.getElementById(`cap-bio`);
+      const p1 = document.getElementById(`proj-1`);
+      const p2 = document.getElementById(`proj-2`);
+      const p3 = document.getElementById(`proj-3`);
+      const r1 = document.getElementById(`cap-reflect-skill`);
+      const r2 = document.getElementById(`cap-reflect-next`);
+      const sc = document.getElementById(`share-chk-1`);
+      const sr = document.getElementById(`cap-share-role`);
+
+      appState.u4.name = name ? name.value : ``;
+      appState.u4.goal = goal ? goal.value : ``;
+      appState.u4.bio = bio ? bio.value : ``;
+      appState.u4.projects.p1 = Boolean(p1 && p1.checked);
+      appState.u4.projects.p2 = Boolean(p2 && p2.checked);
+      appState.u4.projects.p3 = Boolean(p3 && p3.checked);
+      appState.u4.reflectSkill = r1 ? r1.value : ``;
+      appState.u4.reflectNext = r2 ? r2.value : ``;
+      appState.u4.shareCheck1 = Boolean(sc && sc.checked);
+      appState.u4.shareRole = sr ? sr.value : ``;
+
+      renderUnit4Preview();
+      updateAllProgress();
+      saveState();
+    }
+
+    function renderUnit4() {
+      const name = document.getElementById(`cap-name`);
+      const goal = document.getElementById(`cap-goal`);
+      const bio = document.getElementById(`cap-bio`);
+      const p1 = document.getElementById(`proj-1`);
+      const p2 = document.getElementById(`proj-2`);
+      const p3 = document.getElementById(`proj-3`);
+      const r1 = document.getElementById(`cap-reflect-skill`);
+      const r2 = document.getElementById(`cap-reflect-next`);
+      const sc = document.getElementById(`share-chk-1`);
+      const sr = document.getElementById(`cap-share-role`);
+
+      if (name) name.value = appState.u4.name;
+      if (goal) goal.value = appState.u4.goal;
+      if (bio) bio.value = appState.u4.bio;
+      if (p1) p1.checked = Boolean(appState.u4.projects.p1);
+      if (p2) p2.checked = Boolean(appState.u4.projects.p2);
+      if (p3) p3.checked = Boolean(appState.u4.projects.p3);
+      if (r1) r1.value = appState.u4.reflectSkill;
+      if (r2) r2.value = appState.u4.reflectNext;
+      if (sc) sc.checked = Boolean(appState.u4.shareCheck1);
+      if (sr) sr.value = appState.u4.shareRole;
+
+      renderUnit4Preview();
+    }
+
+    function renderUnit4Preview() {
+      const u4 = appState.u4;
+      const pName = document.getElementById(`preview-name`);
+      const pGoal = document.getElementById(`preview-goal`);
+      const pBio = document.getElementById(`preview-bio`);
+      const pProj = document.getElementById(`preview-projects`);
+      const pRef = document.getElementById(`preview-reflection`);
+
+      if (pName) pName.textContent = u4.name.trim() || `Your Name Here`;
+      if (pGoal) pGoal.textContent = u4.goal.trim() || `Your career or learning goal will appear here.`;
+      if (pBio) pBio.textContent = u4.bio.trim() || `Fill in the \u201cAbout Me\u201d fields on the left to build your personal introduction.`;
+
+      if (pProj) {
+        const list = [];
+        if (u4.projects.p1) list.push(`Unit 1: Accessible Web Page Layout & Clear Links`);
+        if (u4.projects.p2) list.push(`Unit 2: Organized Google Drive Folder & Sharing Plan`);
+        if (u4.projects.p3) list.push(`Unit 3: Clear Gemini AI Prompt & Fact-Checked Email`);
+        pProj.innerHTML = list.length
+          ? list.map((item) => `<li><strong>${item}</strong></li>`).join(``)
+          : `<li>Select projects in Activity 4.2 to add them here.</li>`;
+      }
+
+      if (pRef) {
+        if (u4.reflectSkill.trim() || u4.reflectNext.trim()) {
+          pRef.textContent = `Confident Skill: ${u4.reflectSkill.trim() || `(in progress)`} \u2014 Next Steps: ${u4.reflectNext.trim() || `(in progress)`}`;
+        } else {
+          pRef.textContent = `Complete the guided reflection prompts to include your learning story.`;
+        }
+      }
+
+      const aboutDone = u4.name.trim().length > 0 && u4.bio.trim().length > 0;
+      const projCount = [u4.projects.p1, u4.projects.p2, u4.projects.p3].filter(Boolean).length;
+      const reflectDone = u4.reflectSkill.trim().length > 0 && u4.reflectNext.trim().length > 0;
+      const shareDone = u4.shareCheck1 && u4.shareRole === `Viewer`;
+
+      const c1 = document.getElementById(`u4-a1-chip`);
+      const c2 = document.getElementById(`u4-a2-chip`);
+      const c3 = document.getElementById(`u4-a3-chip`);
+      const c4 = document.getElementById(`u4-a4-chip`);
+      const fb = document.getElementById(`u4-share-feedback`);
+
+      if (c1) { c1.dataset.status = aboutDone ? `` : `info`; c1.textContent = aboutDone ? `Ready` : `Drafting`; }
+      if (c2) { c2.dataset.status = projCount >= 2 ? `` : `info`; c2.textContent = `${projCount} / 3 selected`; }
+      if (c3) { c3.dataset.status = reflectDone ? `` : `info`; c3.textContent = reflectDone ? `Complete` : `Drafting`; }
+      if (c4) { c4.dataset.status = shareDone ? `` : `info`; c4.textContent = shareDone ? `Safe to Share` : `Pending`; }
+
+      if (fb) {
+        if (u4.shareRole === `Editor`) {
+          fb.className = `feedback-box visible alert`;
+          fb.textContent = `Wait! Giving external visitors Editor access lets anyone change your portfolio. Switch to Viewer (Read Only).`;
+        } else if (shareDone) {
+          fb.className = `feedback-box visible ok`;
+          fb.textContent = `Portfolio Ready to Share! Private info is checked and external visitors have Viewer-only access.`;
+        } else {
+          fb.classList.remove(`visible`);
+        }
+      }
+    }
+
+    // ==================== QUIZ RENDERING & CHECKING ====================
+    function renderAllQuizzes() {
+      [`unit1`, `unit2`, `unit3`, `unit4`].forEach((u) => {
+        renderUnitQuiz(u);
+      });
+    }
+
+    function renderUnitQuiz(unitKey) {
+      const container = document.getElementById(`quiz-container-` + unitKey);
+      if (!container) return;
+      const questions = QUIZZES[unitKey];
+      const stateKey = unitKey.replace(`unit`, `u`);
+      const savedAnswers = appState[stateKey].quiz || {};
+
+      container.innerHTML = questions.map((q) => {
+        const chosen = savedAnswers[q.id];
+        const hasChoice = typeof chosen === `number`;
+        const isCorrect = hasChoice && chosen === q.correct;
+
+        const optsHtml = q.options.map((opt, idx) => {
+          let cls = `quiz-option`;
+          let badge = ``;
+          if (hasChoice && chosen === idx) {
+            if (idx === q.correct) {
+              cls += ` selected-correct`;
+              badge = `<span>Correct</span>`;
+            } else {
+              cls += ` selected-wrong`;
+              badge = `<span>Try again</span>`;
+            }
+          }
+          return `<button type="button" class="${cls}" onclick="answerQuiz('${unitKey}', '${q.id}', ${idx})"><span>${opt}</span>${badge}</button>`;
+        }).join(``);
+
+        const fbClass = hasChoice ? (isCorrect ? `feedback-box visible ok` : `feedback-box visible alert`) : `feedback-box`;
+        const fbText = hasChoice ? (isCorrect ? q.explainOk : q.explainWrong) : ``;
+
+        return `<div class="quiz-question"><div class="field-label">${q.prompt}</div><div class="quiz-options">${optsHtml}</div><div class="${fbClass}">${fbText}</div></div>`;
+      }).join(``);
+
+      const totalCorrect = questions.filter((q) => savedAnswers[q.id] === q.correct).length;
+      const chipId = stateKey + `-quiz-chip`;
+      const chip = document.getElementById(chipId);
+      if (chip) {
+        chip.dataset.status = totalCorrect === questions.length ? `` : `info`;
+        chip.textContent = `${totalCorrect} / ${questions.length} correct`;
+      }
+    }
+
+    function answerQuiz(unitKey, questionId, optionIndex) {
+      const stateKey = unitKey.replace(`unit`, `u`);
+      appState[stateKey].quiz[questionId] = optionIndex;
+      renderUnitQuiz(unitKey);
+      updateAllProgress();
+      saveState();
+    }
+
+    // ==================== GLOSSARY ====================
+    function renderGlossary() {
+      const searchEl = document.getElementById(`glossary-search`);
+      const filterEl = document.getElementById(`glossary-unit-filter`);
+      const grid = document.getElementById(`glossary-grid`);
+      if (!grid) return;
+
+      const q = searchEl ? searchEl.value.trim().toLowerCase() : ``;
+      const unitFilter = filterEl ? filterEl.value : `all`;
+
+      const filtered = GLOSSARY_TERMS.filter((item) => {
+        const matchUnit = unitFilter === `all` || item.unit === unitFilter;
+        const matchText = !q || item.term.toLowerCase().includes(q) || item.def.toLowerCase().includes(q);
+        return matchUnit && matchText;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="callout" style="grid-column: 1 / -1;">No matching glossary terms found. Clear the search box or switch the unit filter to All Units.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((item) => {
+        return `<article class="glossary-card"><div class="progress-row"><h3 class="card-title">${item.term}</h3><span class="chip" data-status="info">${item.unit}</span></div><p style="margin-top: var(--space-xs); color: var(--on-surface-variant);">${item.def}</p></article>`;
+      }).join(``);
+    }
+
+    // ==================== PROGRESS CALCULATION ====================
+    function computeUnitProgress() {
+      // Unit 1: 4 tasks (1.1 walkthrough, 1.2/1.3 layout, 1.4 audit, quiz)
+      const u1Walk = [`protocol`, `domain`, `path`].every((k) => appState.u1.urlParts[k]) &&
+                     [`menu`, `heading`, `link`].every((k) => appState.u1.zones[k]);
+      const u1Lay = appState.u1.layout.headings && appState.u1.layout.links && appState.u1.layout.menu;
+      const u1Aud = appState.u1.audit.a1 && appState.u1.audit.a2 && appState.u1.audit.a3;
+      const u1Quiz = QUIZZES.unit1.every((q) => appState.u1.quiz[q.id] === q.correct);
+      const u1Done = [u1Walk, u1Lay, u1Aud, u1Quiz].filter(Boolean).length;
+
+      // Unit 2: 4 tasks (drive, share, privacy, version + quiz) -> combine version/quiz or track 4 milestones
+      const u2Drive = appState.u2.drive.q1 === `Job Applications` && appState.u2.drive.q2 === `Class Practice` && appState.u2.drive.q3 === `good`;
+      const u2Share = appState.u2.share.s1 === `Viewer` && appState.u2.share.s2 === `Commenter` && appState.u2.share.s3 === `Editor`;
+      const u2PrivVer = appState.u2.privacy.bad1 && appState.u2.privacy.bad2 && !appState.u2.privacy.safe1 && !appState.u2.privacy.safe2 && appState.u2.versionRestored === `v2`;
+      const u2Quiz = QUIZZES.unit2.every((q) => appState.u2.quiz[q.id] === q.correct);
+      const u2Done = [u2Drive, u2Share, u2PrivVer, u2Quiz].filter(Boolean).length;
+
+      // Unit 3: 4 tasks (prompt lab, fact check, privacy, quiz)
+      const u3Prompt = appState.u3.promptLabVisited;
+      const u3Fact = appState.u3.facts.fact1 && appState.u3.facts.fact2;
+      const u3Priv = appState.u3.privacy.p1 && appState.u3.privacy.p2 && !appState.u3.privacy.safe;
+      const u3Quiz = QUIZZES.unit3.every((q) => appState.u3.quiz[q.id] === q.correct);
+      const u3Done = [u3Prompt, u3Fact, u3Priv, u3Quiz].filter(Boolean).length;
+
+      // Unit 4: 4 tasks (about me + projects, reflection, sharing check, quiz)
+      const u4About = appState.u4.name.trim().length > 0 && appState.u4.bio.trim().length > 0;
+      const u4Proj = [appState.u4.projects.p1, appState.u4.projects.p2, appState.u4.projects.p3].filter(Boolean).length >= 2 &&
+                     appState.u4.reflectSkill.trim().length > 0 && appState.u4.reflectNext.trim().length > 0;
+      const u4Share = appState.u4.shareCheck1 && appState.u4.shareRole === `Viewer`;
+      const u4Quiz = QUIZZES.unit4.every((q) => appState.u4.quiz[q.id] === q.correct);
+      const u4Done = [u4About, u4Proj, u4Share, u4Quiz].filter(Boolean).length;
+
+      return { u1Done, u2Done, u3Done, u4Done, total: u1Done + u2Done + u3Done + u4Done };
+    }
+
+    function updateAllProgress() {
+      const p = computeUnitProgress();
+      const setBadge = (id, count) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = `${count}/4`;
+      };
+      setBadge(`badge-unit1`, p.u1Done);
+      setBadge(`badge-unit2`, p.u2Done);
+      setBadge(`badge-unit3`, p.u3Done);
+      setBadge(`badge-unit4`, p.u4Done);
+
+      const updateUnitStatusChip = (chipId, count, cardId) => {
+        const chip = document.getElementById(chipId);
+        if (chip) {
+          chip.dataset.status = count === 4 ? `` : `info`;
+          chip.textContent = count === 4 ? `Unit Complete (4/4)` : `${count} / 4 tasks complete`;
+        }
+        if (cardId) {
+          const card = document.getElementById(cardId);
+          if (card) card.dataset.status = count === 4 ? `ok` : ``;
+        }
+      };
+      updateUnitStatusChip(`unit1-status-chip`, p.u1Done);
+      updateUnitStatusChip(`unit2-status-chip`, p.u2Done);
+      updateUnitStatusChip(`unit3-status-chip`, p.u3Done);
+      updateUnitStatusChip(`unit4-status-chip`, p.u4Done);
+
+      updateUnitStatusChip(`overview-chip-unit1`, p.u1Done, `overview-card-unit1`);
+      updateUnitStatusChip(`overview-chip-unit2`, p.u2Done, `overview-card-unit2`);
+      updateUnitStatusChip(`overview-chip-unit3`, p.u3Done, `overview-card-unit3`);
+      updateUnitStatusChip(`overview-chip-unit4`, p.u4Done, `overview-card-unit4`);
+
+      const progText = document.getElementById(`overall-progress-text`);
+      const progFill = document.getElementById(`overall-progress-fill`);
+      const progBar = document.getElementById(`overall-progress-bar-wrap`);
+      const progCap = document.getElementById(`overall-progress-caption`);
+      if (progText) progText.textContent = `${p.total} / 16`;
+      if (progFill) progFill.style.width = `${Math.round((p.total / 16) * 100)}%`;
+      if (progBar) progBar.setAttribute(`aria-valuenow`, String(p.total));
+      if (progCap) {
+        if (p.total === 16) {
+          progCap.textContent = `Congratulations! All 16 practice milestones across Units 1\u20134 are complete.`;
+        } else if (p.total > 0) {
+          progCap.textContent = `Great momentum! ${16 - p.total} practice milestones remaining across the 4 units.`;
+        } else {
+          progCap.textContent = `Start with Unit 1 or pick any unit below. Your work saves automatically.`;
+        }
+      }
+    }
+
+    // ==================== EXPORTS & RESET ====================
+    function downloadStudySummary() {
+      const p = computeUnitProgress();
+      const lines = [
+        `RIVERSIDE ADULT LEARNING CENTER (RALC)`,
+        `Digital Workplace Skills Program \u2014 Practice Progress Summary`,
+        `=============================================================`,
+        `Overall Progress: ${p.total} / 16 tasks completed`,
+        `- Unit 1 (Digital Foundations): ${p.u1Done} / 4`,
+        `- Unit 2 (Google Workspace Essentials): ${p.u2Done} / 4`,
+        `- Unit 3 (Introduction to Gemini AI): ${p.u3Done} / 4`,
+        `- Unit 4 (Capstone Portfolio): ${p.u4Done} / 4`,
+        ``,
+        `CAPSTONE PORTFOLIO NOTES:`,
+        `Name: ${appState.u4.name || `(not entered)`}`,
+        `Goal: ${appState.u4.goal || `(not entered)`}`,
+        `About Me: ${appState.u4.bio || `(not entered)`}`,
+        `Confident Skill: ${appState.u4.reflectSkill || `(not entered)`}`,
+        `Next Steps: ${appState.u4.reflectNext || `(not entered)`}`
+      ].join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: lines,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `ralc_digital_skills_progress.txt`
+        });
+      }
+      const msg = document.getElementById(`overview-status-msg`);
+      if (msg) {
+        msg.classList.add(`visible`);
+        msg.textContent = `Downloaded your progress summary (ralc_digital_skills_progress.txt).`;
+      }
+    }
+
+    function downloadPortfolioDraft() {
+      const u4 = appState.u4;
+      const proj = [];
+      if (u4.projects.p1) proj.push(`- Unit 1: Accessible Web Page Layout & Clear Links`);
+      if (u4.projects.p2) proj.push(`- Unit 2: Organized Google Drive Folder & Sharing Plan`);
+      if (u4.projects.p3) proj.push(`- Unit 3: Clear Gemini AI Prompt & Fact-Checked Email`);
+      const text = [
+        `DIGITAL PORTFOLIO DRAFT \u2014 RIVERSIDE ADULT LEARNING CENTER`,
+        `===========================================================`,
+        `Name: ${u4.name || `(Your Name)`}`,
+        `Goal: ${u4.goal || `(Your Career or Learning Goal)`}`,
+        ``,
+        `ABOUT ME`,
+        `${u4.bio || `(Write a 1\u20132 sentence introduction)`}`,
+        ``,
+        `FEATURED PROJECTS`,
+        proj.length ? proj.join(`\n`) : `- (No projects selected yet)`,
+        ``,
+        `LEARNING REFLECTION`,
+        `Skill I feel confident using: ${u4.reflectSkill || `(Not entered yet)`}`,
+        `How I will apply my skills: ${u4.reflectNext || `(Not entered yet)`}`,
+        ``,
+        `SAFE SHARING SETTING: ${u4.shareRole === `Viewer` ? `Viewer (Read Only)` : `Review sharing settings before sharing`}`
+      ].join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: text,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `my_digital_portfolio_draft.txt`
+        });
+      }
+    }
+
+    function resetAllProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to confirm reset`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset All Progress`;
+      appState = {
+        activeView: `overview`,
+        u1: { urlParts: { protocol: false, domain: false, path: false }, zones: { menu: false, heading: false, link: false }, layout: { headings: false, links: false, menu: false }, audit: { a1: false, a2: false, a3: false }, quiz: {} },
+        u2: { drive: { q1: ``, q2: ``, q3: `` }, share: { s1: ``, s2: ``, s3: `` }, privacy: { bad1: false, bad2: false, safe1: false, safe2: false }, versionRestored: ``, quiz: {} },
+        u3: { promptLabVisited: false, aiTask: `thankyou`, aiTone: `polite`, aiDetail: `Front Desk Assistant position, Tuesday morning interview`, facts: { fact1: false, fact2: false }, privacy: { p1: false, p2: false, safe: false }, quiz: {} },
+        u4: { name: ``, goal: ``, bio: ``, projects: { p1: false, p2: false, p3: false }, reflectSkill: ``, reflectNext: ``, shareCheck1: false, shareRole: ``, quiz: {} }
+      };
+      renderEverything();
+      saveState();
+      const msg = document.getElementById(`overview-status-msg`);
+      if (msg) {
+        msg.classList.add(`visible`);
+        msg.textContent = `All practice checks and portfolio drafts have been reset.`;
+      }
+    }
+
+    function renderEverything() {
+      renderUnit1();
+      renderUnit2();
+      renderUnit3();
+      renderUnit4();
+      renderAllQuizzes();
+      renderGlossary();
+      updateAllProgress();
+      switchView(appState.activeView || `overview`);
+    }
+
+    // ==================== INITIALIZATION ====================
+    async function initHub() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) mergeSavedState(saved);
+        }
+      } catch (err) {
+        // Proceed with default empty state
+      }
+
+      renderEverything();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initHub);
+  </script>
+</body>
+</html>
