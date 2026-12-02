@@ -1,1 +1,1 @@
-# Digital_Workplace_Skills
+# Digital Workplace Skills
